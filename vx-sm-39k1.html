@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Vortex Digital | Manager Access</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,200,255,.14),transparent 42%),linear-gradient(145deg,#050b17,#071a35 58%,#050b17);color:#eff7ff}
+.vx-lock{min-height:100vh;display:grid;place-items:center;padding:22px;box-sizing:border-box}
+.vx-lock-card{width:min(100%,430px);text-align:center;padding:38px 30px;border:1px solid rgba(125,190,255,.25);border-radius:24px;background:linear-gradient(145deg,rgba(13,35,66,.95),rgba(5,15,31,.98));box-shadow:0 22px 70px rgba(0,0,0,.35)}
+.vx-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;color:#eff7ff;font-size:11px;font-weight:900;letter-spacing:2px}
+.vx-brand img{width:34px;height:34px;object-fit:contain}
+.vx-lock-card .eyebrow{color:#67e8f9;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+.vx-lock-card h1{font-size:clamp(27px,5vw,36px);margin:12px 0;background:linear-gradient(100deg,#fff,#a5f3fc 55%,#a78bfa);background-clip:text;-webkit-background-clip:text;color:transparent}
+.vx-lock-card p{color:#a8bdd7;font-size:13px;line-height:1.7}
+.vx-lock-card input{box-sizing:border-box;width:100%;margin:18px 0 12px;padding:14px 16px;border-radius:12px;border:1px solid rgba(125,190,255,.32);background:rgba(2,8,19,.7);color:#fff;text-align:center;font-size:17px;letter-spacing:5px;outline:none}
+.vx-lock-card input:focus{border-color:#00c8ff;box-shadow:0 0 0 3px rgba(0,200,255,.12)}
+.vx-primary{width:100%;padding:13px 18px;border:0;border-radius:12px;background:linear-gradient(100deg,#0879dc,#00a9cf);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(0,150,220,.2);transition:transform .2s,filter .2s}
+.vx-primary:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.vx-error{min-height:20px;margin:12px 0 0;color:#ff7777;font-size:12px}
+.vx-back{display:inline-block;margin-top:18px;color:#9db4d2;text-decoration:none;font-size:12px}
+.vx-back:hover{color:#67e8f9}
+.vx-content{display:none;min-height:100vh;padding:28px 18px 60px;box-sizing:border-box}
+.vx-content-inner{width:min(100%,920px);margin:0 auto}
+.vx-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border:1px solid rgba(125,190,255,.18);border-radius:16px;background:rgba(5,15,31,.7)}
+.vx-top-brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:1.7px}.vx-top-brand img{width:36px;height:36px;object-fit:contain}
+.vx-private-label{font-size:10px;color:#67e8f9;letter-spacing:1.5px;font-weight:800}
+.vx-hero{margin:36px 0 22px;text-align:center;padding:44px 24px;border-radius:26px;border:1px solid rgba(0,200,255,.24);background:radial-gradient(ellipse at 50% 0,rgba(0,200,255,.14),transparent 60%),linear-gradient(145deg,rgba(13,35,66,.85),rgba(5,15,31,.94));box-shadow:0 22px 60px rgba(0,0,0,.22)}
+.vx-hero .eyebrow{font-size:10px;font-weight:900;letter-spacing:3px;color:#67e8f9;text-transform:uppercase}
+.vx-hero h1{font-size:clamp(36px,7vw,62px);margin:14px 0 8px;letter-spacing:-1.7px}
+.vx-hero p{color:#a8bdd7;margin:0;line-height:1.7}
+.vx-award{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:9px 15px;border:1px solid rgba(250,204,21,.42);border-radius:999px;background:rgba(161,98,7,.13);color:#fde68a;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.vx-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vx-info{padding:22px;border-radius:18px;border:1px solid rgba(125,190,255,.2);background:linear-gradient(145deg,rgba(13,35,66,.8),rgba(5,15,31,.88));text-align:center}
+.vx-info small{display:block;color:#83a0c4;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.vx-info strong{display:block;margin-top:9px;color:#eff7ff;font-size:17px}
+.vx-note{margin:24px 0 0;text-align:center;color:#7f99b9;font-size:12px}
+.vx-logout{display:block;margin:26px auto 0;padding:10px 17px;border-radius:999px;border:1px solid rgba(125,190,255,.24);background:transparent;color:#c5d8ef;cursor:pointer}
+.vx-logout:hover{border-color:#00c8ff;color:#fff}
+@media(max-width:650px){.vx-lock-card{padding:30px 20px}.vx-content{padding:18px 12px 40px}.vx-top{align-items:flex-start;flex-direction:column}.vx-hero{padding:36px 18px}.vx-info-grid{grid-template-columns:1fr;gap:12px}.vx-info{padding:18px}}
+@media(prefers-reduced-motion:reduce){.vx-primary{transition:none}}
+</style>
+</head>
+<body>
+<section class="vx-lock" id="vx-lock">
+  <div class="vx-lock-card">
+    <div class="vx-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div>
+    <div class="eyebrow">Restricted Access</div>
+    <h1>Manager Access</h1>
+    <p>Enter the existing Vortex Digital access code to continue to this private panel.</p>
+    <input id="vx-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ACCESS CODE" aria-label="Access code">
+    <button class="vx-primary" type="button" id="vx-enter">Unlock Panel</button>
+    <div class="vx-error" id="vx-error" role="alert"></div>
+    <a class="vx-back" href="vx-mgt-82k4.html">← Back to manager selection</a>
+  </div>
+</section>
+<main class="vx-content" id="vx-content">
+  <div class="vx-content-inner">
+    <div class="vx-top">
+      <div class="vx-top-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div>
+      <div class="vx-private-label">PRIVATE MANAGER PANEL</div>
+    </div>
+    <section class="vx-hero">
+      <div class="vx-award"><span aria-hidden="true">🏆</span> Best Employee of This Department</div>
+      <div class="eyebrow">Manager</div>
+      <h1>Welcome, Samad</h1>
+      <p>Your private Vortex Digital management panel.</p>
+    </section>
+    <div class="vx-info-grid">
+      <div class="vx-info"><small>Panel Holder</small><strong>Samad</strong></div>
+      <div class="vx-info"><small>Department</small><strong>Management</strong></div>
+      <div class="vx-info"><small>Access Status</small><strong>Verified</strong></div>
+    </div>
+    <p class="vx-note">Vortex Digital · Driven By Innovation</p>
+    <button class="vx-logout" id="vx-logout" type="button">Lock Panel</button>
+  </div>
+</main>
+<script src="admin-logger.js"></script>
+<script>
+(function(){
+  "use strict";
+  const ACCESS_CODE = "426819";
+  const SESSION_KEY = "vx_samad_panel_verified";
+  const lock = document.getElementById("vx-lock");
+  const content = document.getElementById("vx-content");
+  const input = document.getElementById("vx-code");
+  const error = document.getElementById("vx-error");
+  function safeLog(eventName, result){
+    try {
+      if (typeof window.vxLogEvent === "function") {
+        window.vxLogEvent(eventName, "Samad - Manager Access", {Panel_User:"Samad", Result:result}, false);
+      }
+    } catch (e) {}
+  }
+  function unlock(){
+    if (input.value.trim() !== ACCESS_CODE) {
+      error.textContent = "Incorrect access code. Please try again.";
+      input.value = "";
+      input.focus();
+      safeLog("panel_login_attempt", "Failed");
+      return;
+    }
+    sessionStorage.setItem(SESSION_KEY, "true");
+    lock.style.display = "none";
+    content.style.display = "block";
+    safeLog("panel_access_granted", "Success");
+  }
+  document.getElementById("vx-enter").addEventListener("click", unlock);
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter") unlock(); });
+  document.getElementById("vx-logout").addEventListener("click", function(){
+    sessionStorage.removeItem(SESSION_KEY);
+    content.style.display = "none";
+    lock.style.display = "grid";
+    input.value = "";
+    error.textContent = "";
+    input.focus();
+  });
+  if(sessionStorage.getItem(SESSION_KEY) === "true"){
+    lock.style.display = "none";
+    content.style.display = "block";
+  }
+})();
+</script>
+</body>
+</html>
