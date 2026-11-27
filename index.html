@@ -365,6 +365,146 @@ body > header, body > section, body > footer {
 }
 </style>
 
+
+<style id="vortex-real-studio-showcase">
+/* VORTEX DIGITAL — restrained studio presentation.
+   Keep the existing logo asset and content; remove synthetic orbital motion. */
+body > #vortex-particle-field{display:none!important}
+.hero::before{opacity:0!important;animation:none!important}
+.hero::after{opacity:.22!important;filter:blur(34px);animation:none!important}
+.vortex-cinematic-showcase{
+  height:430px!important;max-width:1000px!important;
+  border-radius:18px!important;
+  border:1px solid rgba(159,185,211,.16)!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(38,91,126,.18) 0%,rgba(15,35,57,.12) 31%,transparent 64%),
+    linear-gradient(112deg,rgba(5,13,25,.98),rgba(9,24,43,.96) 48%,rgba(4,12,23,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),inset 0 -26px 55px rgba(0,0,0,.18),0 20px 55px rgba(0,0,0,.22)!important;
+}
+.vortex-cinematic-showcase::before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  border-radius:inherit!important;pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 50% 5%,rgba(162,202,226,.10),transparent 42%),
+    linear-gradient(90deg,transparent 0%,rgba(97,149,180,.035) 50%,transparent 100%)!important;
+  filter:none!important;animation:none!important;
+}
+.vortex-cinematic-showcase::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  border-radius:inherit!important;pointer-events:none!important;
+  background:linear-gradient(108deg,transparent 0%,rgba(191,220,235,0) 43%,rgba(191,220,235,.045) 50%,rgba(191,220,235,0) 57%,transparent 100%)!important;
+  transform:translateX(-115%)!important;animation:vxStudioLightPass 18s ease-in-out infinite!important;
+}
+@keyframes vxStudioLightPass{
+  0%,18%{transform:translateX(-115%)}
+  72%,100%{transform:translateX(115%)}
+}
+.vortex-showcase-grid,.vortex-orbit-dot,.vortex-ring,.vortex-scan-line{display:none!important}
+.vortex-core{
+  z-index:2!important;width:300px!important;height:300px!important;
+  animation:none!important;
+}
+.vortex-core::before{
+  content:""!important;position:absolute!important;z-index:0!important;
+  left:50%!important;top:calc(50% + 113px)!important;
+  width:238px!important;height:34px!important;inset:auto!important;
+  transform:translateX(-50%) rotateX(54deg)!important;
+  border:0!important;border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(0,0,0,.68) 0%,rgba(0,0,0,.30) 48%,transparent 76%)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.19)!important;
+  animation:none!important;
+}
+.vortex-core::after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  left:50%!important;top:50%!important;inset:auto!important;
+  width:218px!important;height:218px!important;
+  transform:translate(-50%,-50%)!important;
+  border:1px solid rgba(173,199,218,.16)!important;border-radius:50%!important;
+  background:radial-gradient(circle at 34% 25%,rgba(255,255,255,.075),rgba(255,255,255,.018) 43%,rgba(0,0,0,.30) 78%)!important;
+  box-shadow:0 23px 44px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.075)!important;
+  animation:none!important;
+}
+.vortex-core-glow{
+  z-index:0!important;inset:-12px!important;
+  background:radial-gradient(circle,rgba(31,120,164,.17),rgba(29,72,105,.08) 48%,transparent 73%)!important;
+  filter:blur(22px)!important;animation:none!important;opacity:.85!important;
+}
+.vortex-core-mark{
+  z-index:2!important;width:188px!important;height:188px!important;
+  animation:none!important;transform:none!important;
+}
+.vortex-core-mark img{
+  max-width:188px!important;max-height:188px!important;
+  filter:drop-shadow(0 12px 15px rgba(0,0,0,.38))!important;
+  animation:none!important;
+}
+.vortex-core-mark i{display:none!important}
+.vortex-core-caption{
+  top:calc(100% + 17px)!important;
+  color:#9fb5c9!important;text-shadow:none!important;
+  letter-spacing:3px!important;font-size:9px!important;
+}
+.vortex-float-chip{
+  z-index:2!important;min-width:0!important;
+  padding:10px 12px!important;gap:9px!important;
+  border:0!important;border-left:1px solid rgba(115,163,193,.30)!important;
+  border-radius:0!important;background:transparent!important;
+  backdrop-filter:none!important;box-shadow:none!important;
+  animation:none!important;transform:none!important;
+}
+.vortex-float-chip:hover{
+  border-color:rgba(115,163,193,.55)!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.vortex-chip-icon{
+  flex:0 0 28px!important;width:28px!important;height:28px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#8fb6cf!important;text-shadow:none!important;font-size:18px!important;
+}
+.vortex-float-chip b{
+  color:#dce8f1!important;font-size:10px!important;
+  letter-spacing:1.35px!important;font-weight:750!important;
+}
+.vortex-float-chip small{color:#849caf!important;font-size:11px!important}
+.chip-design{left:5%!important;top:22%!important}
+.chip-brand{right:5%!important;top:22%!important}
+.chip-growth{left:5%!important;bottom:20%!important}
+.chip-stream{right:5%!important;bottom:20%!important}
+.vortex-capability-marquee{
+  margin:20px auto 32px!important;padding:13px 0!important;
+  border-top:1px solid rgba(140,174,199,.13)!important;
+  border-bottom:1px solid rgba(140,174,199,.13)!important;
+  mask-image:none!important;
+}
+.vortex-marquee-track{
+  width:100%!important;justify-content:center!important;flex-wrap:wrap!important;
+  gap:12px 25px!important;animation:none!important;
+}
+.vortex-marquee-track span[aria-hidden="true"]{display:none!important}
+.vortex-marquee-track span{font-size:10px!important;letter-spacing:1.65px!important;color:#91a8bc!important}
+.vortex-marquee-track i{color:#6ba8c5!important;text-shadow:none!important}
+@media(max-width:760px){
+ .vortex-cinematic-showcase{height:460px!important;margin-top:28px!important;border-radius:15px!important}
+ .vortex-core{width:220px!important;height:220px!important;top:48%!important}
+ .vortex-core::after{width:164px!important;height:164px!important}
+ .vortex-core::before{width:180px!important;top:calc(50% + 82px)!important}
+ .vortex-core-mark{width:136px!important;height:136px!important}
+ .vortex-core-mark img{max-width:136px!important;max-height:136px!important}
+ .vortex-core-caption{font-size:8px!important;letter-spacing:2px!important;top:calc(100% + 13px)!important}
+ .vortex-float-chip{width:auto!important;padding:7px 8px!important;gap:4px!important}
+ .vortex-chip-icon{flex-basis:22px!important;width:22px!important;height:22px!important;font-size:15px!important}
+ .vortex-float-chip b{font-size:8px!important;letter-spacing:.7px!important}
+ .vortex-float-chip small{font-size:9px!important;line-height:1.25!important}
+ .chip-design{left:3%!important;top:9%!important}
+ .chip-brand{right:3%!important;top:9%!important}
+ .chip-growth{left:3%!important;bottom:8%!important}
+ .chip-stream{right:3%!important;bottom:8%!important}
+ .vortex-marquee-track{gap:10px 15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .vortex-cinematic-showcase::after{animation:none!important;transform:none!important}
+}
+</style>
 </head>
 
 <body>
