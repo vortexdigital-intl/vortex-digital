@@ -123,3 +123,171 @@
 
 /* Mask the numeric access code without triggering browser password autofill */
 #vx-access-code{-webkit-text-security:disc;text-security:disc;text-align:center!important;letter-spacing:.55em!important;font-size:19px!important;font-weight:800!important}
+
+
+/* Distinct PayPal-style company balance card.
+   The personal account intentionally keeps the original Vortex styling. */
+.abn-company.abn-paypal-card{
+  isolation:isolate;
+  min-height:255px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #d4deea;
+  border-radius:15px;
+  background:#fff!important;
+  color:#152c4b;
+  box-shadow:0 13px 34px rgba(0,13,34,.22);
+  animation:abnRise .65s cubic-bezier(.2,.8,.2,1) .09s both;
+}
+.abn-company.abn-paypal-card:before,
+.abn-company.abn-paypal-card:after{display:none}
+.abn-company.abn-paypal-card:hover{
+  transform:translateY(-2px);
+  border-color:#a9c2dc;
+  box-shadow:0 17px 39px rgba(0,13,34,.25);
+}
+.paypal-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:67px;
+  padding:13px 21px;
+  border-bottom:1px solid #e6edf4;
+  background:#fff;
+}
+.paypal-brand{display:flex;align-items:center;gap:8px}
+.paypal-symbol{
+  position:relative;
+  display:inline-block;
+  width:25px;
+  height:27px;
+  overflow:hidden;
+}
+.paypal-symbol b,.paypal-symbol i{
+  position:absolute;
+  top:-5px;
+  left:1px;
+  font-family:Arial,sans-serif;
+  font-size:31px;
+  font-style:normal;
+  font-weight:900;
+  line-height:1;
+  transform:skew(-10deg);
+}
+.paypal-symbol b{color:#003087;left:0;top:-2px}
+.paypal-symbol i{color:#009cde;left:7px;top:3px}
+.paypal-wordmark{
+  color:#003087;
+  font-family:Arial,sans-serif;
+  font-size:24px;
+  font-weight:750;
+  letter-spacing:-1.2px;
+}
+.paypal-business-badge{
+  padding:6px 9px;
+  border:1px solid #d9e5f1;
+  border-radius:5px;
+  background:#f6f9fc;
+  color:#45627f;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1px;
+}
+.paypal-account{display:flex;flex-direction:column;gap:3px;padding:17px 22px 10px}
+.paypal-overline{
+  color:#647d98;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.25px;
+}
+.paypal-account strong{
+  color:#102b4f;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+.paypal-account-sub{color:#71859b;font-size:9px}
+.paypal-balance-area{
+  margin:4px 19px 0;
+  padding:14px 15px 15px;
+  border:1px solid #dce7f1;
+  border-radius:9px;
+  background:#f4f8fc;
+}
+.paypal-balance-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:#617891;
+  font-size:9px;
+  font-weight:750;
+}
+.paypal-currency{color:#49627d;font-size:9px;font-weight:850}
+.paypal-currency b{padding-left:3px;color:#7890a8}
+.paypal-balance-value{
+  display:flex;
+  align-items:flex-start;
+  gap:4px;
+  margin-top:6px;
+  color:#102b4f;
+  font-variant-numeric:tabular-nums;
+}
+.paypal-dollar{padding-top:5px;color:#003087;font-size:20px;font-weight:750}
+.paypal-balance-value strong{
+  color:#102b4f;
+  font-size:clamp(32px,4vw,40px);
+  font-weight:750;
+  letter-spacing:-1.5px;
+  line-height:1.12;
+}
+.paypal-balance-caption{margin-top:4px;color:#71859b;font-size:8px}
+.paypal-card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 21px 8px;
+}
+.paypal-holder span{
+  display:block;
+  color:#73869a;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:1px;
+}
+.paypal-holder strong{
+  display:block;
+  margin-top:4px;
+  color:#173553;
+  font-size:10px;
+  font-weight:800;
+}
+.paypal-reference-pill{
+  padding:6px 8px;
+  border:1px solid #dce6ef;
+  border-radius:5px;
+  color:#637b92;
+  background:#f7f9fb;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:.65px;
+  white-space:nowrap;
+}
+.paypal-disclaimer{
+  margin:0;
+  padding:7px 21px 13px;
+  color:#718398;
+  font-size:8px;
+  line-height:1.5;
+}
+@media(max-width:560px){
+  .abn-company.abn-paypal-card{min-height:0}
+  .paypal-card-top{min-height:59px;padding:11px 17px}
+  .paypal-account{padding:14px 18px 9px}
+  .paypal-balance-area{margin-inline:15px;padding:12px}
+  .paypal-card-footer{padding-inline:17px}
+  .paypal-disclaimer{padding-inline:17px}
+  .paypal-balance-value strong{font-size:36px}
+}
