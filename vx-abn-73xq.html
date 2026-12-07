@@ -4,15 +4,111 @@
 body{margin:0;min-height:100vh;color:#eff7ff;background:radial-gradient(ellipse at 50% 0%,rgba(0,200,255,.14),transparent 42%),linear-gradient(145deg,#050b17,#071a35 58%,#050b17)}
 .vx-lock{min-height:100vh;display:grid;place-items:center;padding:22px;box-sizing:border-box}.vx-lock-card{width:min(100%,430px);box-sizing:border-box;text-align:center;padding:36px 28px;border:1px solid rgba(125,190,255,.25);border-radius:24px;background:linear-gradient(145deg,rgba(13,35,66,.95),rgba(5,15,31,.98));box-shadow:0 22px 70px #0006}.vx-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;font-size:11px;font-weight:900;letter-spacing:2px}.vx-brand img{width:34px;height:34px;object-fit:contain}.vx-eyebrow{color:#67e8f9;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.vx-lock-card h1{font-size:clamp(27px,5vw,36px);margin:12px 0;background:linear-gradient(100deg,#fff,#a5f3fc 55%,#a78bfa);background-clip:text;-webkit-background-clip:text;color:transparent}.vx-lock-card p{color:#a8bdd7;font-size:13px;line-height:1.7}.vx-lock-card input{box-sizing:border-box;width:100%;margin:18px 0 12px;padding:14px 16px;border-radius:12px;border:1px solid rgba(125,190,255,.32);background:rgba(2,8,19,.7);color:#fff;text-align:center;font-size:17px;letter-spacing:5px;outline:none}.vx-lock-card input:focus{border-color:#00c8ff;box-shadow:0 0 0 3px #00c8ff1f}.vx-primary{width:100%;padding:13px 18px;border:0;border-radius:12px;background:linear-gradient(100deg,#0879dc,#00a9cf);color:#fff;font-weight:900;cursor:pointer}.vx-error{min-height:20px;margin:12px 0 0;color:#ff7777;font-size:12px}.vx-back{display:inline-block;margin-top:18px;color:#9db4d2;text-decoration:none;font-size:12px}.vx-content{display:none;min-height:100vh;padding:26px 18px 55px;box-sizing:border-box}.vx-inner{width:min(100%,920px);margin:0 auto}.vx-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 16px;border:1px solid rgba(125,190,255,.18);border-radius:16px;background:#050f1fc9}.vx-top-brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:1.7px}.vx-top-brand img{width:36px;height:36px;object-fit:contain}.vx-private{font-size:10px;color:#67e8f9;letter-spacing:1.5px;font-weight:800}.vx-hero{margin:34px 0 20px;text-align:center;padding:44px 24px;border-radius:26px;border:1px solid rgba(0,200,255,.24);background:radial-gradient(ellipse at 50% 0,#00c8ff22,transparent 60%),linear-gradient(145deg,#0d2346db,#050f1ff0);box-shadow:0 22px 60px #0004}.vx-hero h1{font-size:clamp(36px,7vw,62px);margin:12px 0 8px;letter-spacing:-1.7px}.vx-hero p{color:#a8bdd7;margin:0;line-height:1.7}.vx-award{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:9px 15px;border:1px solid #facc156b;border-radius:999px;background:#a162071f;color:#fde68a;font-size:11px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}.vx-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.vx-info{padding:22px;border-radius:18px;border:1px solid rgba(125,190,255,.2);background:linear-gradient(145deg,#0d2346cc,#050f1fe0);text-align:center}.vx-info small{display:block;color:#83a0c4;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.vx-info strong{display:block;margin-top:9px;color:#eff7ff;font-size:17px}.vx-note{text-align:center;color:#7f99b9;font-size:12px;margin:24px 0 0}.vx-logout{display:block;margin:26px auto 0;padding:10px 17px;border-radius:999px;border:1px solid #315070;background:transparent;color:#c5d8ef;cursor:pointer}.vx-logout:hover{border-color:#00c8ff;color:#fff}
 @media(max-width:650px){.vx-lock-card{padding:30px 20px}.vx-content{padding:17px 12px 38px}.vx-top{align-items:flex-start;flex-direction:column}.vx-hero{padding:35px 18px}.vx-info-grid{grid-template-columns:1fr;gap:12px}.vx-info{padding:18px}}@media(prefers-reduced-motion:reduce){.vx-primary{transition:none}}
+
+/* Aban financial dashboard */
+.abn-dashboard{margin:28px 0 22px;animation:abnRise .65s cubic-bezier(.2,.8,.2,1) both}
+.abn-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 2px 18px}
+.abn-kicker{display:block;color:#76d9f5;font-size:10px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}
+.abn-head h2{margin:8px 0 5px;color:#f2f8ff;font-size:clamp(23px,3vw,30px)}
+.abn-head p{margin:0;color:#8fa8c4;font-size:12px;line-height:1.65}
+.abn-active{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #41d3a333;border-radius:999px;background:#1c917012;color:#9ce9cf;font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.abn-active i{width:7px;height:7px;border-radius:50%;background:#55d6a5;box-shadow:0 0 10px #55d6a5a6;animation:abnDot 2s infinite}
+.abn-wallets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.abn-wallet{position:relative;min-height:246px;box-sizing:border-box;overflow:hidden;padding:24px;border-radius:22px;border:1px solid #91b9dc33;box-shadow:0 18px 45px #0004,inset 0 1px #ffffff0e;isolation:isolate;animation:abnRise .75s cubic-bezier(.2,.8,.2,1) both}
+.abn-wallet:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,#ffffff12,transparent 38%,#ffffff06);pointer-events:none}
+.abn-wallet:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-95px;top:-120px;border-radius:50%;background:#00c8ff1f;filter:blur(28px);pointer-events:none}
+.abn-personal{background:linear-gradient(145deg,#102b4b,#0a1c34 58%,#071426)}
+.abn-company{color:#102b4b;background:linear-gradient(145deg,#f7fbff,#e8f2fb);border-color:#d6e6f3;animation-delay:.1s}
+.abn-company:after{background:#0070e01f}
+.abn-wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.abn-brand{display:flex;align-items:center;gap:10px}
+.abn-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #97c3e23d;border-radius:13px;background:#ffffff13;color:#d9f5ff;font-size:19px;font-weight:900}
+.abn-company .abn-mark{background:#e3effc;border-color:#c9dff0;color:#0866b3}
+.abn-title{display:block;color:#91aeca;font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.abn-company .abn-title{color:#54718d}
+.abn-name{margin:5px 0 0;color:#f3f8ff;font-size:16px;font-weight:800}
+.abn-company .abn-name{color:#102b4b}
+.abn-paypal{color:#1267b1;font-size:20px;font-weight:900;font-style:italic;letter-spacing:-1.4px;text-shadow:1px 1px #66c5ee}
+.abn-personal .abn-paypal{color:#d7f1ff;text-shadow:none}
+.abn-balance{margin:25px 0 21px}
+.abn-label{display:block;color:#9ab0c9;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.abn-company .abn-label{color:#59748e}
+.abn-amount{display:block;margin-top:7px;color:#fff;font-size:clamp(34px,4vw,43px);font-weight:800;letter-spacing:-1.8px;line-height:1.05;font-variant-numeric:tabular-nums}
+.abn-company .abn-amount{color:#073b70}
+.abn-amount small{font-size:.55em;letter-spacing:0;vertical-align:5px;margin-right:2px}
+.abn-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #a0bedc29}
+.abn-company .abn-bottom{border-color:#2d5e8b26}
+.abn-owner span{display:block;color:#819bb8;font-size:9px;letter-spacing:1.1px;text-transform:uppercase}
+.abn-company .abn-owner span{color:#6d87a0}
+.abn-owner strong{display:block;margin-top:4px;color:#e7f2ff;font-size:12px}
+.abn-company .abn-owner strong{color:#173e63}
+.abn-tag{padding:7px 10px;border-radius:999px;border:1px solid #66d0ae40;background:#259c771f;color:#9fe6ce;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}
+.abn-company .abn-tag{border-color:#1470b330;background:#1470b314;color:#17679e}
+.abn-note{margin:12px 2px 0;color:#829bb6;font-size:10px;line-height:1.55}
+.abn-company .abn-note{color:#68839d}
+@keyframes abnRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes abnDot{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+/* Work in progress modal */
+.abn-overlay{position:fixed;z-index:9999;inset:0;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:#020812c7;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.abn-overlay.abn-show{display:flex;animation:abnFade .28s ease both}
+.abn-modal{position:relative;width:min(100%,540px);overflow:hidden;padding:34px;border-radius:27px;border:1px solid #82c3e844;background:radial-gradient(ellipse at 50% 0,#00c8ff2b,transparent 54%),linear-gradient(145deg,#102b4a,#071426 72%);box-shadow:0 30px 100px #0009,0 0 55px #00a6dd1f;text-align:center;animation:abnModal .48s cubic-bezier(.2,.8,.2,1) both}
+.abn-modal:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#9ce2ffbf,transparent)}
+.abn-modal-top{display:flex;justify-content:space-between;color:#a5bdd3;font-size:9px;font-weight:900;letter-spacing:2px}
+.abn-modal-top span:last-child{color:#6dd8f1}
+.abn-symbol{width:78px;height:78px;margin:27px auto 17px;display:grid;place-items:center;border-radius:23px;border:1px solid #67e8f95c;background:linear-gradient(145deg,#00c8ff38,#6366f126);color:#a8f2ff;font-size:34px;box-shadow:0 0 36px #00c8ff21;animation:abnFloat 4s ease-in-out infinite}
+.abn-number{margin:0;color:#81d0ed2b;font-size:clamp(63px,13vw,92px);font-weight:900;letter-spacing:-7px;line-height:.9}
+.abn-status{display:inline-flex;align-items:center;gap:8px;margin:17px 0 4px;padding:8px 12px;border:1px solid #f4be5d47;border-radius:999px;background:#b67b1a1a;color:#f4d08d;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.abn-status i{width:6px;height:6px;border-radius:50%;background:#f5c66d;box-shadow:0 0 9px #f5c66da6}
+.abn-modal h2{margin:12px 0 8px;color:#f4f9ff;font-size:clamp(23px,5vw,31px)}
+.abn-modal p{max-width:410px;margin:0 auto;color:#9db4cc;font-size:13px;line-height:1.8}
+.abn-progress{height:5px;overflow:hidden;margin:23px 0 9px;border-radius:99px;background:#ffffff17}
+.abn-progress span{display:block;width:38%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#087bd5,#55d7f0);box-shadow:0 0 15px #00c8ff73;animation:abnProgress 3.8s ease-in-out infinite}
+.abn-progress-label{display:flex;justify-content:space-between;color:#819bb5;font-size:10px}
+.abn-progress-label strong{color:#9ae5f4}
+.abn-continue{width:100%;margin-top:24px;padding:14px 18px;border:0;border-radius:13px;background:linear-gradient(100deg,#0879dc,#00a9cf);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 10px 28px #0096dc38;transition:transform .2s,filter .2s}
+.abn-continue:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.abn-modal .abn-foot{margin-top:14px;color:#708ba7;font-size:10px}
+@keyframes abnFade{from{opacity:0}to{opacity:1}}@keyframes abnModal{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}@keyframes abnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes abnProgress{0%,100%{opacity:.62;transform:translateX(-6%)}50%{opacity:1;transform:translateX(7%)}}
+@media(max-width:650px){.abn-head{align-items:flex-start;flex-direction:column}.abn-wallets{grid-template-columns:1fr;gap:13px}.abn-wallet{min-height:225px;padding:21px}.abn-amount{font-size:39px}.abn-modal{padding:27px 21px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.abn-active i,.abn-wallet,.abn-symbol,.abn-progress span{animation:none!important}.abn-continue{transition:none!important}}
 </style></head><body>
 <section class="vx-lock" id="vx-lock"><div class="vx-lock-card"><div class="vx-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div><div class="vx-eyebrow">Restricted Access</div><h1>Management Access</h1><p>Enter the existing Vortex Digital access code to continue to this private panel.</p><input id="vx-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ACCESS CODE" aria-label="Access code"><button class="vx-primary" type="button" id="vx-enter">Unlock Panel</button><div class="vx-error" id="vx-error" role="alert"></div><a class="vx-back" href="vx-mgt-82k4.html">← Back to manager selection</a></div></section>
-<main class="vx-content" id="vx-content"><div class="vx-inner"><div class="vx-top"><div class="vx-top-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div><div class="vx-private">PRIVATE MANAGEMENT PANEL</div></div><section class="vx-hero"><div class="vx-eyebrow">Management</div><h1>Welcome, Aban Sheik</h1><p>Your private Vortex Digital management panel.</p></section><div class="vx-info-grid"><div class="vx-info"><small>Panel Holder</small><strong>Aban Sheik</strong></div><div class="vx-info"><small>Department</small><strong>Management</strong></div><div class="vx-info"><small>Access Status</small><strong>Verified</strong></div></div><p class="vx-note">Vortex Digital · Driven By Innovation</p><button class="vx-logout" id="vx-logout" type="button">Lock Panel</button></div></main>
+<main class="vx-content" id="vx-content"><div class="vx-inner"><div class="vx-top"><div class="vx-top-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div><div class="vx-private">PRIVATE MANAGEMENT PANEL</div></div><section class="vx-hero"><div class="vx-eyebrow">Management</div><h1>Welcome, Aban Sheik</h1><p>Your private Vortex Digital management panel.</p></section>
+<section class="abn-dashboard" aria-label="Aban Sheik financial dashboard">
+<div class="abn-head"><div><span class="abn-kicker">Account Overview</span><h2>Financial Dashboard</h2><p>Your earnings and Vortex Digital company account snapshot.</p></div><span class="abn-active"><i aria-hidden="true"></i> PANEL ACTIVE</span></div>
+<div class="abn-wallets">
+<article class="abn-wallet abn-personal"><div class="abn-wtop"><div class="abn-brand"><div class="abn-mark">A</div><div><span class="abn-title">Personal Earnings</span><h3 class="abn-name">Aban Sheik</h3></div></div><span class="abn-paypal">PayPal</span></div>
+<div class="abn-balance"><span class="abn-label">Your Available Balance</span><strong class="abn-amount"><small>$</small>0.00</strong></div>
+<div class="abn-bottom"><div class="abn-owner"><span>Account Holder</span><strong>Aban Sheik</strong></div><span class="abn-tag">Starting Soon</span></div>
+<p class="abn-note">Your earnings will be updated as you begin working and complete approved tasks.</p></article>
+<article class="abn-wallet abn-company"><div class="abn-wtop"><div class="abn-brand"><div class="abn-mark">V</div><div><span class="abn-title">Company Account</span><h3 class="abn-name">Vortex Digital</h3></div></div><span class="abn-paypal">PayPal</span></div>
+<div class="abn-balance"><span class="abn-label">Displayed Company Balance</span><strong class="abn-amount"><small>$</small>7,821.64</strong></div>
+<div class="abn-bottom"><div class="abn-owner"><span>Account</span><strong>Vortex Digital · Company</strong></div><span class="abn-tag">Company Funds</span></div>
+<p class="abn-note">Manual reference display — this card is not connected to a live PayPal account.</p></article>
+</div></section>
+<div class="vx-info-grid"><div class="vx-info"><small>Panel Holder</small><strong>Aban Sheik</strong></div><div class="vx-info"><small>Department</small><strong>Management</strong></div><div class="vx-info"><small>Access Status</small><strong>Verified</strong></div></div><p class="vx-note">Vortex Digital · Driven By Innovation</p><button class="vx-logout" id="vx-logout" type="button">Lock Panel</button></div><div class="abn-overlay" id="abn-wip-overlay" role="dialog" aria-modal="true" aria-labelledby="abn-wip-title" aria-hidden="true">
+<div class="abn-modal"><div class="abn-modal-top"><span>VORTEX DIGITAL · MANAGEMENT</span><span>NOTICE 01</span></div>
+<div class="abn-symbol" aria-hidden="true">◷</div><div class="abn-number" aria-hidden="true">01</div>
+<div class="abn-status"><i aria-hidden="true"></i> WORK IN PROGRESS</div>
+<h2 id="abn-wip-title">Panel Work in Progress</h2>
+<p>Aban, your management panel is currently being developed. More tools, features and work updates are being prepared for you.</p>
+<div class="abn-progress" aria-hidden="true"><span></span></div><div class="abn-progress-label"><span>Panel development</span><strong>In progress</strong></div>
+<button class="abn-continue" type="button" id="abn-wip-continue">Continue to Panel</button><p class="abn-foot">Thank you for your patience · Vortex Digital</p></div></div>
+</main>
 <script src="admin-logger.js"></script><script>
-(function(){const ACCESS_CODE="426819";const SESSION_KEY="vx_aban_sheik_panel_verified";const lock=document.getElementById("vx-lock");const content=document.getElementById("vx-content");const input=document.getElementById("vx-code");const error=document.getElementById("vx-error");
+(function(){
+const wipOverlay=document.getElementById("abn-wip-overlay");
+const wipContinue=document.getElementById("abn-wip-continue");
+function showWorkNotice(){if(wipOverlay){wipOverlay.classList.add("abn-show");wipOverlay.setAttribute("aria-hidden","false");if(wipContinue)wipContinue.focus();}}
+function hideWorkNotice(){if(wipOverlay){wipOverlay.classList.remove("abn-show");wipOverlay.setAttribute("aria-hidden","true");}}
+if(wipContinue)wipContinue.addEventListener("click",hideWorkNotice);
+if(wipOverlay)wipOverlay.addEventListener("click",function(e){if(e.target===wipOverlay)hideWorkNotice();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideWorkNotice();});
+const ACCESS_CODE="426819";const SESSION_KEY="vx_aban_sheik_panel_verified";const lock=document.getElementById("vx-lock");const content=document.getElementById("vx-content");const input=document.getElementById("vx-code");const error=document.getElementById("vx-error");
 function logEvent(eventName,result){try{if(typeof window.vxLogEvent==="function")window.vxLogEvent(eventName,"Aban Sheik - Management Access",{Panel_User:"Aban Sheik",Result:result},false)}catch(e){}}
-function unlock(){if(input.value.trim()!==ACCESS_CODE){error.textContent="Incorrect access code. Please try again.";input.value="";input.focus();logEvent("panel_login_attempt","Failed");return;}sessionStorage.setItem(SESSION_KEY,"true");lock.style.display="none";content.style.display="block";logEvent("panel_access_granted","Success");}
+function unlock(){if(input.value.trim()!==ACCESS_CODE){error.textContent="Incorrect access code. Please try again.";input.value="";input.focus();logEvent("panel_login_attempt","Failed");return;}sessionStorage.setItem(SESSION_KEY,"true");lock.style.display="none";content.style.display="block";showWorkNotice();logEvent("panel_access_granted","Success");}
 document.getElementById("vx-enter").addEventListener("click",unlock);input.addEventListener("keydown",function(e){if(e.key==="Enter")unlock()});
 document.getElementById("vx-logout").addEventListener("click",function(){sessionStorage.removeItem(SESSION_KEY);content.style.display="none";lock.style.display="grid";input.value="";error.textContent="";input.focus()});
-if(sessionStorage.getItem(SESSION_KEY)==="true"){lock.style.display="none";content.style.display="block";}
+if(sessionStorage.getItem(SESSION_KEY)==="true"){lock.style.display="none";content.style.display="block";showWorkNotice();}
 })();
 </script></body></html>
