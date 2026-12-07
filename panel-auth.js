@@ -17,6 +17,7 @@
   const submitButton = document.getElementById("vx-enter");
   const logoutButton = document.getElementById("vx-logout");
   const toggleButton = document.getElementById("vx-password-toggle");
+  let panelIsOpen = false;
 
   function showError(message) {
     if (errorBox) errorBox.textContent = message || "";
@@ -31,6 +32,7 @@
   }
 
   function showLogin(message) {
+    panelIsOpen = false;
     if (content) content.style.display = "none";
     if (lock) lock.style.display = "grid";
     if (passwordInput) passwordInput.value = "";
@@ -130,6 +132,7 @@
 
     if (lock) lock.style.display = "none";
     if (content) content.style.display = "block";
+    panelIsOpen = true;
     showError("");
     dispatchAuthorized(accessResult.data.display_name || config.panelName || "Team Member", privateData);
     return true;
@@ -192,7 +195,7 @@
   }
 
   client.auth.onAuthStateChange(function (event) {
-    if (event === "SIGNED_OUT" && content.style.display !== "none") showLogin("");
+    if (event === "SIGNED_OUT" && panelIsOpen) showLogin("");
   });
 
   (async function restoreSession() {
