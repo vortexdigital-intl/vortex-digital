@@ -42,18 +42,37 @@ body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 0%,rgba
 @media(max-width:650px){.vx-lock-card{padding:30px 20px}.vx-content{padding:18px 12px 40px}.vx-top{align-items:flex-start;flex-direction:column}.vx-hero{padding:36px 18px}.vx-info-grid{grid-template-columns:1fr;gap:12px}.vx-info{padding:18px}}
 @media(prefers-reduced-motion:reduce){.vx-primary{transition:none}}
 </style>
+<link rel="stylesheet" href="panel-auth.css">
 </head>
 <body>
 <section class="vx-lock" id="vx-lock">
   <div class="vx-lock-card">
     <div class="vx-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div>
-    <div class="eyebrow">Restricted Access</div>
-    <h1>Manager Access</h1>
-    <p>Enter the existing Vortex Digital access code to continue to this private panel.</p>
-    <input id="vx-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ACCESS CODE" aria-label="Access code">
-    <button class="vx-primary" type="button" id="vx-enter">Unlock Panel</button>
-    <div class="vx-error" id="vx-error" role="alert"></div>
-    <a class="vx-back" href="vx-mgt-82k4.html">← Back to manager selection</a>
+    <div class="vx-auth-eyebrow">Private team workspace</div>
+    <h1>Secure panel login</h1>
+    <p>Sign in with the Vortex Digital account assigned to Samad. Your identity and panel permissions are verified securely.</p>
+    <form class="vx-auth-form" id="vx-auth-form" novalidate>
+      <div class="vx-auth-field">
+        <label for="vx-email">Work email address</label>
+        <input id="vx-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@company.com" required>
+      </div>
+      <div class="vx-auth-field">
+        <label for="vx-password">Password</label>
+        <div class="vx-password-wrap">
+          <input id="vx-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="vx-password-toggle" id="vx-password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="vx-primary" id="vx-enter" type="submit">
+        <span data-submit-label>Sign in securely</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="vx-error" id="vx-error" role="alert" aria-live="polite"></p>
+    </form>
+    <div class="vx-auth-trust"><i aria-hidden="true"></i> Supabase identity verification · Encrypted session</div>
+    <a class="vx-back" href="vx-mgt-82k4.html">← Back to panel selection</a>
   </div>
 </section>
 <main class="vx-content" id="vx-content">
@@ -77,51 +96,8 @@ body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 0%,rgba
     <button class="vx-logout" id="vx-logout" type="button">Lock Panel</button>
   </div>
 </main>
-<script src="admin-logger.js"></script>
-<script>
-(function(){
-  "use strict";
-  const ACCESS_CODE = "426819";
-  const SESSION_KEY = "vx_samad_panel_verified";
-  const lock = document.getElementById("vx-lock");
-  const content = document.getElementById("vx-content");
-  const input = document.getElementById("vx-code");
-  const error = document.getElementById("vx-error");
-  function safeLog(eventName, result){
-    try {
-      if (typeof window.vxLogEvent === "function") {
-        window.vxLogEvent(eventName, "Samad - Manager Access", {Panel_User:"Samad", Result:result}, false);
-      }
-    } catch (e) {}
-  }
-  function unlock(){
-    if (input.value.trim() !== ACCESS_CODE) {
-      error.textContent = "Incorrect access code. Please try again.";
-      input.value = "";
-      input.focus();
-      safeLog("panel_login_attempt", "Failed");
-      return;
-    }
-    sessionStorage.setItem(SESSION_KEY, "true");
-    lock.style.display = "none";
-    content.style.display = "block";
-    safeLog("panel_access_granted", "Success");
-  }
-  document.getElementById("vx-enter").addEventListener("click", unlock);
-  input.addEventListener("keydown", function(e){ if(e.key === "Enter") unlock(); });
-  document.getElementById("vx-logout").addEventListener("click", function(){
-    sessionStorage.removeItem(SESSION_KEY);
-    content.style.display = "none";
-    lock.style.display = "grid";
-    input.value = "";
-    error.textContent = "";
-    input.focus();
-  });
-  if(sessionStorage.getItem(SESSION_KEY) === "true"){
-    lock.style.display = "none";
-    content.style.display = "block";
-  }
-})();
-</script>
+<script>window.VX_PANEL_CONFIG={panelKey:"samad",panelName:"Samad",requirePanelData:false};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="panel-auth.js"></script>
 </body>
 </html>
