@@ -192,7 +192,7 @@
   }
 
   client.auth.onAuthStateChange(function (event) {
-    if (event === "SIGNED_OUT") showLogin("");
+    if (event === "SIGNED_OUT" && content.style.display !== "none") showLogin("");
   });
 
   (async function restoreSession() {
