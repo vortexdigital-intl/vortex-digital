@@ -1,5 +1,5 @@
 :root{color-scheme:dark}
-.vx-lock{position:fixed;z-index:9998;inset:0;display:grid!important;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 8%,rgba(0,200,255,.19),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(67,97,238,.12),transparent 35%),linear-gradient(145deg,#030812 0%,#071a35 56%,#030812 100%)}
+.vx-lock{position:fixed;z-index:9998;inset:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 8%,rgba(0,200,255,.19),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(67,97,238,.12),transparent 35%),linear-gradient(145deg,#030812 0%,#071a35 56%,#030812 100%)}
 .vx-lock:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(143,190,230,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,190,230,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 86%)}
 .vx-lock-card{position:relative;width:min(100%,460px);box-sizing:border-box;padding:38px 34px 30px;text-align:left;border:1px solid rgba(133,190,237,.24);border-radius:27px;background:linear-gradient(145deg,rgba(12,34,64,.97),rgba(5,15,31,.985));box-shadow:0 30px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:vxAuthEnter .55s cubic-bezier(.2,.8,.2,1) both}
 .vx-lock-card:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.8),transparent)}
@@ -12,7 +12,7 @@
 .vx-auth-form{display:grid;gap:16px}
 .vx-auth-field{display:grid;gap:8px}
 .vx-auth-field label{color:#c8d9eb;font-size:11px;font-weight:800;letter-spacing:.45px}
-.vx-auth-field input{box-sizing:border-box;width:100%;height:49px;margin:0;padding:0 15px;border:1px solid rgba(128,171,210,.27);border-radius:12px;outline:none;background:rgba(2,9,20,.66);color:#f5faff;font:500 14px/1.2 inherit;letter-spacing:.1px;text-align:left;transition:border-color .2s,box-shadow .2s,background .2s}
+.vx-auth-field input{box-sizing:border-box;width:100%;height:49px;margin:0;padding:0 15px;border:1px solid rgba(128,171,210,.27);border-radius:12px;outline:none;background:rgba(2,9,20,.66);color:#f5faff;font:inherit;font-size:14px;line-height:1.2;letter-spacing:.1px;text-align:left;transition:border-color .2s,box-shadow .2s,background .2s}
 .vx-auth-field input::placeholder{color:#617b99}
 .vx-auth-field input:focus{border-color:#00c8ff;background:rgba(3,16,32,.92);box-shadow:0 0 0 3px rgba(0,200,255,.13)}
 .vx-password-wrap{position:relative}
