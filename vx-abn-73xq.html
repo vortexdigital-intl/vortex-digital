@@ -14,25 +14,21 @@
 <section class="vx-lock" id="vx-lock">
   <div class="vx-lock-card">
     <div class="vx-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div>
-    <div class="vx-auth-eyebrow">Private team workspace</div>
-    <h1>Secure panel login</h1>
-    <p>Enter Aban Sheik’s registered email address and password to access this private workspace.</p>
-    <form class="vx-auth-form" id="vx-auth-form" novalidate>
+    <div class="vx-auth-eyebrow">PRIVATE WORKSPACE</div>
+    <h1>Access Code</h1>
+    <p>Enter your assigned six-digit access code to unlock your Vortex Digital workspace.</p>
+    <form class="vx-auth-form" id="vx-access-form" autocomplete="off" novalidate>
       <div class="vx-auth-field">
-        <label for="vx-email">Registered email address</label>
-        <input id="vx-email" name="email" type="email" inputmode="email" autocomplete="off" placeholder="Registered work email" required>
+        <label for="vx-access-code">Access Code</label>
+        <input id="vx-access-code" name="access-code" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="Enter 6-digit code" aria-describedby="vx-error" required>
       </div>
-      <div class="vx-auth-field">
-        <label for="vx-password">Password</label>
-        <div class="vx-password-wrap">
-          <input id="vx-password" name="password" type="password" autocomplete="off" placeholder="Enter your password" required>
-        </div>
-      </div>
-      <button class="vx-primary" id="vx-enter" type="submit"><span data-submit-label>Sign in securely</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="vx-primary" id="vx-enter" type="submit">
+        <span data-submit-label>Unlock Dashboard</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
       <p class="vx-error" id="vx-error" role="alert" aria-live="polite"></p>
     </form>
-    
-    <a class="vx-back" href="vx-mgt-82k4.html">← Back to panel selection</a>
+    <div class="vx-auth-trust"><i aria-hidden="true"></i> PRIVATE ACCESS · ABAN SHEIK</div>
   </div>
 </section>
 
@@ -52,7 +48,7 @@
       <div class="abn-sidebar-spacer"></div>
       <div class="abn-side-security">
         <div class="abn-side-security-top"><i aria-hidden="true"></i> Protected workspace</div>
-        <p>Your panel access is checked against your assigned Vortex Digital account.</p>
+        <p>Your private workspace unlocks only after the correct access code is entered.</p>
       </div>
       <div class="abn-side-foot">VORTEX DIGITAL<br>Driven By Innovation</div>
     </aside>
@@ -125,8 +121,8 @@
         </article>
         <article class="abn-detail-card">
           <div class="abn-detail-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5.3c0 4.4-2.8 7.8-7 9.5-4.2-1.7-7-5.1-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Access &amp; privacy</div>
-          <p class="abn-detail-copy">Your workspace is available only to the account assigned to you. Keep your sign-in details private.</p>
-          <div class="abn-security-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5.3c0 4.4-2.8 7.8-7 9.5-4.2-1.7-7-5.1-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Signed-in account required to view this dashboard.</span></div>
+          <p class="abn-detail-copy">Your workspace is protected by a private access code. Keep it confidential.</p>
+          <div class="abn-security-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5.3c0 4.4-2.8 7.8-7 9.5-4.2-1.7-7-5.1-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Access code verification is required to view this dashboard.</span></div>
         </article>
       </section>
 
@@ -157,6 +153,36 @@
   "use strict";
   const overlay=document.getElementById("abn-wip-overlay");
   const continueButton=document.getElementById("abn-wip-continue");
+  const form=document.getElementById("vx-access-form");
+  const codeInput=document.getElementById("vx-access-code");
+  const errorBox=document.getElementById("vx-error");
+  const submitButton=document.getElementById("vx-enter");
+  const lock=document.getElementById("vx-lock");
+  const content=document.getElementById("vx-content");
+  const logoutButton=document.getElementById("vx-logout");
+  const endpoint="https://hifyhtrjhxdmnujnviyh.supabase.co/functions/v1/aban-panel-access";
+  const publishableKey="sb_publishable_IE6vLS4nrbFLYluIR7q15Q__YRg1IeK";
+
+  function showError(message){if(errorBox)errorBox.textContent=message||"";}
+  function setBusy(busy){
+    if(!submitButton)return;
+    submitButton.disabled=busy;
+    submitButton.setAttribute("aria-busy",busy?"true":"false");
+    const label=submitButton.querySelector("[data-submit-label]");
+    if(label)label.textContent=busy?"Verifying code…":"Unlock Dashboard";
+  }
+  function money(value){
+    const amount=Number(value);
+    return Number.isFinite(amount)&&amount>=0?amount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"0.00";
+  }
+  function applyData(data){
+    const personal=document.getElementById("abn-personal-balance");
+    const company=document.getElementById("abn-company-balance");
+    const note=document.getElementById("abn-company-note");
+    if(personal)personal.textContent=money(data.personal_balance);
+    if(company)company.textContent=money(data.company_balance);
+    if(note&&typeof data.balance_note==="string")note.textContent=data.balance_note;
+  }
   function showNotice(){
     if(!overlay)return;
     overlay.classList.add("abn-show");
@@ -168,10 +194,71 @@
     overlay.classList.remove("abn-show");
     overlay.setAttribute("aria-hidden","true");
   }
+  function lockDashboard(){
+    hideNotice();
+    if(content)content.style.display="none";
+    if(lock)lock.style.display="grid";
+    if(codeInput){codeInput.value="";codeInput.focus();}
+    const personal=document.getElementById("abn-personal-balance");
+    const company=document.getElementById("abn-company-balance");
+    if(personal)personal.textContent="—";
+    if(company)company.textContent="—";
+    showError("");
+  }
+
   if(continueButton)continueButton.addEventListener("click",hideNotice);
   if(overlay)overlay.addEventListener("click",function(event){if(event.target===overlay)hideNotice();});
   document.addEventListener("keydown",function(event){if(event.key==="Escape")hideNotice();});
-  window.addEventListener("vx:panel-authorized",showNotice);
+
+  if(form){
+    form.addEventListener("submit",async function(event){
+      event.preventDefault();
+      if(submitButton.disabled)return;
+      const code=codeInput.value.trim();
+      showError("");
+      if(!/^\d{6}$/.test(code)){
+        showError("Please enter your 6-digit access code.");
+        codeInput.focus();
+        return;
+      }
+      setBusy(true);
+      try{
+        const response=await fetch(endpoint,{
+          method:"POST",
+          headers:{"Content-Type":"application/json","apikey":publishableKey},
+          cache:"no-store",
+          body:JSON.stringify({code:code})
+        });
+        const result=await response.json().catch(function(){return {};});
+        if(response.status===429){
+          showError("Too many incorrect attempts. Please try again after 15 minutes.");
+          codeInput.value="";
+          return;
+        }
+        if(!response.ok||!result.ok||!result.data){
+          if(response.status===401)showError("Incorrect access code. Please try again.");
+          else if(response.status===403)showError("Access is unavailable from this page.");
+          else showError("We could not verify the code. Please refresh and try again.");
+          codeInput.value="";
+          codeInput.focus();
+          return;
+        }
+        applyData(result.data);
+        if(lock)lock.style.display="none";
+        if(content)content.style.display="block";
+        codeInput.value="";
+        window.dispatchEvent(new CustomEvent("vx:panel-authorized"));
+        showNotice();
+      }catch(error){
+        console.error("Aban access verification failed:",error);
+        showError("Connection issue. Please check your internet and try again.");
+      }finally{
+        setBusy(false);
+      }
+    });
+  }
+
+  if(logoutButton)logoutButton.addEventListener("click",lockDashboard);
   document.querySelectorAll(".abn-nav a").forEach(function(link){
     link.addEventListener("click",function(){
       document.querySelectorAll(".abn-nav a").forEach(function(item){item.classList.remove("abn-nav-active");item.removeAttribute("aria-current");});
@@ -179,10 +266,10 @@
       link.setAttribute("aria-current","page");
     });
   });
+  window.addEventListener("pageshow",function(){if(content&&content.style.display==="block")lockDashboard();});
+  if(lock)lock.style.display="grid";
+  if(content)content.style.display="none";
 })();
-window.VX_PANEL_CONFIG={panelKey:"aban",panelName:"Aban Sheik",requirePanelData:true};
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="panel-auth.js"></script>
 </body>
 </html>
