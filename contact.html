@@ -121,8 +121,7 @@ Send us a message below.
   let tapTimer = null;
 
   // NOTE: the founder-card tap gesture itself is intentionally NOT logged
-  // or emailed anymore — only real events (an actual access code being
-  // entered on the admin pages, or a PayPal balance check) send mail.
+  // or emailed anymore — only non-sensitive site events are tracked. Authentication credentials are never logged.
 
   function isFormEmpty() {
     const fields = form.querySelectorAll("input[type='text'], input[type='email'], input[type='tel'], textarea, select");
