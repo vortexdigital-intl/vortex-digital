@@ -71,20 +71,49 @@ body{margin:0;min-height:100vh;color:#eff7ff;background:radial-gradient(ellipse 
 @keyframes abnFade{from{opacity:0}to{opacity:1}}@keyframes abnModal{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}@keyframes abnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes abnProgress{0%,100%{opacity:.62;transform:translateX(-6%)}50%{opacity:1;transform:translateX(7%)}}
 @media(max-width:650px){.abn-head{align-items:flex-start;flex-direction:column}.abn-wallets{grid-template-columns:1fr;gap:13px}.abn-wallet{min-height:225px;padding:21px}.abn-amount{font-size:39px}.abn-modal{padding:27px 21px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.abn-active i,.abn-wallet,.abn-symbol,.abn-progress span{animation:none!important}.abn-continue{transition:none!important}}
-</style></head><body>
-<section class="vx-lock" id="vx-lock"><div class="vx-lock-card"><div class="vx-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div><div class="vx-eyebrow">Restricted Access</div><h1>Management Access</h1><p>Enter the existing Vortex Digital access code to continue to this private panel.</p><input id="vx-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ACCESS CODE" aria-label="Access code"><button class="vx-primary" type="button" id="vx-enter">Unlock Panel</button><div class="vx-error" id="vx-error" role="alert"></div><a class="vx-back" href="vx-mgt-82k4.html">← Back to manager selection</a></div></section>
+</style><link rel="stylesheet" href="panel-auth.css"></head><body>
+<section class="vx-lock" id="vx-lock">
+  <div class="vx-lock-card">
+    <div class="vx-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div>
+    <div class="vx-auth-eyebrow">Private team workspace</div>
+    <h1>Secure panel login</h1>
+    <p>Sign in with the Vortex Digital account assigned to Aban Sheik. Your identity and panel permissions are verified securely.</p>
+    <form class="vx-auth-form" id="vx-auth-form" novalidate>
+      <div class="vx-auth-field">
+        <label for="vx-email">Work email address</label>
+        <input id="vx-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@company.com" required>
+      </div>
+      <div class="vx-auth-field">
+        <label for="vx-password">Password</label>
+        <div class="vx-password-wrap">
+          <input id="vx-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="vx-password-toggle" id="vx-password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="vx-primary" id="vx-enter" type="submit">
+        <span data-submit-label>Sign in securely</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="vx-error" id="vx-error" role="alert" aria-live="polite"></p>
+    </form>
+    <div class="vx-auth-trust"><i aria-hidden="true"></i> Supabase identity verification · Encrypted session</div>
+    <a class="vx-back" href="vx-mgt-82k4.html">← Back to panel selection</a>
+  </div>
+</section>
 <main class="vx-content" id="vx-content"><div class="vx-inner"><div class="vx-top"><div class="vx-top-brand"><img src="logo.png.jpeg" alt="Vortex Digital"><span>VORTEX DIGITAL</span></div><div class="vx-private">PRIVATE MANAGEMENT PANEL</div></div><section class="vx-hero"><div class="vx-eyebrow">Management</div><h1>Welcome, Aban Sheik</h1><p>Your private Vortex Digital management panel.</p></section>
 <section class="abn-dashboard" aria-label="Aban Sheik financial dashboard">
 <div class="abn-head"><div><span class="abn-kicker">Account Overview</span><h2>Financial Dashboard</h2><p>Your earnings and Vortex Digital company account snapshot.</p></div><span class="abn-active"><i aria-hidden="true"></i> PANEL ACTIVE</span></div>
 <div class="abn-wallets">
 <article class="abn-wallet abn-personal"><div class="abn-wtop"><div class="abn-brand"><div class="abn-mark">A</div><div><span class="abn-title">Personal Earnings</span><h3 class="abn-name">Aban Sheik</h3></div></div><span class="abn-paypal">PayPal</span></div>
-<div class="abn-balance"><span class="abn-label">Your Available Balance</span><strong class="abn-amount"><small>$</small>0.00</strong></div>
+<div class="abn-balance"><span class="abn-label">Your Available Balance</span><strong class="abn-amount"><small>$</small><span id="abn-personal-balance">—</span></strong></div>
 <div class="abn-bottom"><div class="abn-owner"><span>Account Holder</span><strong>Aban Sheik</strong></div><span class="abn-tag">Starting Soon</span></div>
 <p class="abn-note">Your earnings will be updated as you begin working and complete approved tasks.</p></article>
 <article class="abn-wallet abn-company"><div class="abn-wtop"><div class="abn-brand"><div class="abn-mark">V</div><div><span class="abn-title">Company Account</span><h3 class="abn-name">Vortex Digital</h3></div></div><span class="abn-paypal">PayPal</span></div>
-<div class="abn-balance"><span class="abn-label">Displayed Company Balance</span><strong class="abn-amount"><small>$</small>7,821.64</strong></div>
+<div class="abn-balance"><span class="abn-label">Displayed Company Balance</span><strong class="abn-amount"><small>$</small><span id="abn-company-balance">—</span></strong></div>
 <div class="abn-bottom"><div class="abn-owner"><span>Account</span><strong>Vortex Digital · Company</strong></div><span class="abn-tag">Company Funds</span></div>
-<p class="abn-note">Manual reference display — this card is not connected to a live PayPal account.</p></article>
+<p class="abn-note" id="abn-company-note">Private company reference data loads after account verification.</p></article>
 </div></section>
 <div class="vx-info-grid"><div class="vx-info"><small>Panel Holder</small><strong>Aban Sheik</strong></div><div class="vx-info"><small>Department</small><strong>Management</strong></div><div class="vx-info"><small>Access Status</small><strong>Verified</strong></div></div><p class="vx-note">Vortex Digital · Driven By Innovation</p><button class="vx-logout" id="vx-logout" type="button">Lock Panel</button></div><div class="abn-overlay" id="abn-wip-overlay" role="dialog" aria-modal="true" aria-labelledby="abn-wip-title" aria-hidden="true">
 <div class="abn-modal"><div class="abn-modal-top"><span>VORTEX DIGITAL · MANAGEMENT</span><span>NOTICE 01</span></div>
@@ -95,20 +124,30 @@ body{margin:0;min-height:100vh;color:#eff7ff;background:radial-gradient(ellipse 
 <div class="abn-progress" aria-hidden="true"><span></span></div><div class="abn-progress-label"><span>Panel development</span><strong>In progress</strong></div>
 <button class="abn-continue" type="button" id="abn-wip-continue">Continue to Panel</button><p class="abn-foot">Thank you for your patience · Vortex Digital</p></div></div>
 </main>
-<script src="admin-logger.js"></script><script>
+<script>
 (function(){
-const wipOverlay=document.getElementById("abn-wip-overlay");
-const wipContinue=document.getElementById("abn-wip-continue");
-function showWorkNotice(){if(wipOverlay){wipOverlay.classList.add("abn-show");wipOverlay.setAttribute("aria-hidden","false");if(wipContinue)wipContinue.focus();}}
-function hideWorkNotice(){if(wipOverlay){wipOverlay.classList.remove("abn-show");wipOverlay.setAttribute("aria-hidden","true");}}
-if(wipContinue)wipContinue.addEventListener("click",hideWorkNotice);
-if(wipOverlay)wipOverlay.addEventListener("click",function(e){if(e.target===wipOverlay)hideWorkNotice();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")hideWorkNotice();});
-const ACCESS_CODE="426819";const SESSION_KEY="vx_aban_sheik_panel_verified";const lock=document.getElementById("vx-lock");const content=document.getElementById("vx-content");const input=document.getElementById("vx-code");const error=document.getElementById("vx-error");
-function logEvent(eventName,result){try{if(typeof window.vxLogEvent==="function")window.vxLogEvent(eventName,"Aban Sheik - Management Access",{Panel_User:"Aban Sheik",Result:result},false)}catch(e){}}
-function unlock(){if(input.value.trim()!==ACCESS_CODE){error.textContent="Incorrect access code. Please try again.";input.value="";input.focus();logEvent("panel_login_attempt","Failed");return;}sessionStorage.setItem(SESSION_KEY,"true");lock.style.display="none";content.style.display="block";showWorkNotice();logEvent("panel_access_granted","Success");}
-document.getElementById("vx-enter").addEventListener("click",unlock);input.addEventListener("keydown",function(e){if(e.key==="Enter")unlock()});
-document.getElementById("vx-logout").addEventListener("click",function(){sessionStorage.removeItem(SESSION_KEY);content.style.display="none";lock.style.display="grid";input.value="";error.textContent="";input.focus()});
-if(sessionStorage.getItem(SESSION_KEY)==="true"){lock.style.display="none";content.style.display="block";showWorkNotice();}
+  const wipOverlay=document.getElementById("abn-wip-overlay");
+  const wipContinue=document.getElementById("abn-wip-continue");
+  function showWorkNotice(){
+    if(wipOverlay){
+      wipOverlay.classList.add("abn-show");
+      wipOverlay.setAttribute("aria-hidden","false");
+      if(wipContinue) wipContinue.focus();
+    }
+  }
+  function hideWorkNotice(){
+    if(wipOverlay){
+      wipOverlay.classList.remove("abn-show");
+      wipOverlay.setAttribute("aria-hidden","true");
+    }
+  }
+  if(wipContinue) wipContinue.addEventListener("click",hideWorkNotice);
+  if(wipOverlay) wipOverlay.addEventListener("click",function(e){if(e.target===wipOverlay)hideWorkNotice();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hideWorkNotice();});
+  window.addEventListener("vx:panel-authorized",showWorkNotice);
 })();
-</script></body></html>
+window.VX_PANEL_CONFIG={panelKey:"aban",panelName:"Aban Sheik",requirePanelData:true};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="panel-auth.js"></script>
+</body></html>
