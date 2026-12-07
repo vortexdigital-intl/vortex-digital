@@ -87,7 +87,6 @@
           <article class="abn-wallet abn-personal">
             <div class="abn-wtop">
               <div class="abn-brand"><div class="abn-mark">A</div><div><span class="abn-title">Personal account</span><h3 class="abn-name">Aban Sheik</h3></div></div>
-              <span class="abn-paypal">PayPal</span>
             </div>
             <span class="abn-account-chip"><i aria-hidden="true"></i> Personal earnings</span>
             <div class="abn-balance"><span class="abn-label">Displayed personal balance</span><strong class="abn-amount"><small>$</small><span id="abn-personal-balance">—</span></strong></div>
@@ -95,15 +94,38 @@
             <p class="abn-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Your personal balance is shown as a dashboard reference. It is not a live PayPal connection.</span></p>
           </article>
 
-          <article class="abn-wallet abn-company">
-            <div class="abn-wtop">
-              <div class="abn-brand"><div class="abn-mark">V</div><div><span class="abn-title">Company account</span><h3 class="abn-name">Vortex Digital</h3></div></div>
-              <span class="abn-paypal">PayPal</span>
+          <article class="abn-wallet abn-company abn-paypal-card" aria-label="PayPal-style company balance reference">
+            <div class="paypal-card-top">
+              <div class="paypal-brand">
+                <span class="paypal-symbol" aria-hidden="true"><b>P</b><i>P</i></span>
+                <span class="paypal-wordmark">PayPal</span>
+              </div>
+              <span class="paypal-business-badge">BUSINESS</span>
             </div>
-            <span class="abn-account-chip"><i aria-hidden="true"></i> Company funds</span>
-            <div class="abn-balance"><span class="abn-label">Displayed company balance</span><strong class="abn-amount"><small>$</small><span id="abn-company-balance">—</span></strong></div>
-            <div class="abn-wallet-foot"><div class="abn-owner"><span>Account type</span><strong>Vortex Digital · Company</strong></div><span class="abn-tag">Company</span></div>
-            <p class="abn-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="abn-company-note">Private company reference data loads after account verification.</span></p>
+            <div class="paypal-account">
+              <span class="paypal-overline">BUSINESS ACCOUNT</span>
+              <strong>Vortex Digital</strong>
+              <span class="paypal-account-sub">Company account</span>
+            </div>
+            <div class="paypal-balance-area">
+              <div class="paypal-balance-heading">
+                <span>Balance reference</span>
+                <span class="paypal-currency">USD <b>⌄</b></span>
+              </div>
+              <div class="paypal-balance-value">
+                <span class="paypal-dollar">$</span>
+                <strong id="abn-company-balance">—</strong>
+              </div>
+              <div class="paypal-balance-caption">Company funds · Manually maintained figure</div>
+            </div>
+            <div class="paypal-card-footer">
+              <div class="paypal-holder">
+                <span>ACCOUNT HOLDER</span>
+                <strong>Vortex Digital</strong>
+              </div>
+              <span class="paypal-reference-pill">REFERENCE ONLY</span>
+            </div>
+            <p class="paypal-disclaimer" id="abn-company-note">This is a manually maintained reference display, not a live PayPal balance or connected PayPal account.</p>
           </article>
         </div>
       </section>
