@@ -156,17 +156,29 @@
   </div>
 
   <div class="abn-overlay" id="abn-wip-overlay" role="dialog" aria-modal="true" aria-labelledby="abn-wip-title" aria-hidden="true">
-    <div class="abn-modal">
-      <div class="abn-modal-top"><span>VORTEX DIGITAL · MANAGEMENT</span><span>NOTICE 01</span></div>
-      <div class="abn-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <div class="abn-status"><i aria-hidden="true"></i> WORK IN PROGRESS</div>
-      <h2 id="abn-wip-title">Your workspace is being prepared</h2>
-      <p>Aban, your management panel is currently being developed. The account overview is available, while additional tools and team features are being prepared.</p>
-      <div class="abn-progress" aria-hidden="true"><span></span></div>
-      <div class="abn-progress-label"><span>Workspace development</span><strong>In progress</strong></div>
-      <button class="abn-continue" type="button" id="abn-wip-continue">Continue to dashboard</button>
-      <p class="abn-foot">Thank you for your patience · Vortex Digital</p>
-    </div>
+    <section class="abn-modal">
+      <header class="abn-notice-header">
+        <div class="abn-notice-brand">
+          <span class="abn-notice-logo" aria-hidden="true">V</span>
+          <span><strong>VORTEX DIGITAL</strong><small>MANAGEMENT WORKSPACE</small></span>
+        </div>
+        <span class="abn-notice-ref">WORKSPACE NOTICE</span>
+      </header>
+
+      <div class="abn-notice-body">
+        <span class="abn-notice-kicker">ACCOUNT UPDATE</span>
+        <h2 id="abn-wip-title">Your management workspace</h2>
+        <p class="abn-notice-copy">Welcome, Aban. Your account overview is available. Some management tools are still being prepared and will appear in your workspace when they are ready.</p>
+
+        <div class="abn-notice-details">
+          <div class="abn-notice-row"><span>Account overview</span><strong class="available">Available</strong></div>
+          <div class="abn-notice-row"><span>Additional management tools</span><strong class="in-progress">In development</strong></div>
+        </div>
+
+        <button class="abn-continue" type="button" id="abn-wip-continue">Continue to dashboard</button>
+        <p class="abn-notice-foot">Vortex Digital · Driven By Innovation</p>
+      </div>
+    </section>
   </div>
 </main>
 
