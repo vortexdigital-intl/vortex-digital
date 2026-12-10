@@ -23,7 +23,7 @@
         <input id="vx-access-code" name="panel-access-code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter 6-digit code" aria-describedby="vx-error" required>
       </div>
       <button class="vx-primary" id="vx-enter" type="submit">
-        <span data-submit-label>Unlock Dashboard</span>
+        <span data-submit-label>Unlock Panel</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
       <p class="vx-error" id="vx-error" role="alert" aria-live="polite"></p>
@@ -263,7 +263,12 @@
     if(!button)return;
     button.disabled=busy;
     button.setAttribute("aria-busy",busy?"true":"false");
-    if(label)button.textContent=busy?"Verifying…":label;
+    const textNode=button.querySelector("[data-submit-label]");
+    if(textNode){
+      textNode.textContent=busy?"Verifying…":label;
+    }else if(label){
+      button.textContent=busy?"Verifying…":label;
+    }
   }
   function money(value){
     const amount=Number(value);
@@ -360,7 +365,7 @@
         codeInput.focus();
         return;
       }
-      setBusy(submitButton,true,"Unlock Dashboard");
+      setBusy(submitButton,true,"Unlock Panel");
       try{
         const response=await verifyCode(code,"workspace");
         const result=await response.json().catch(function(){return {};});
@@ -388,7 +393,7 @@
         console.error("Aban access verification failed:",error);
         showError("Connection issue. Please check your internet and try again.");
       }finally{
-        setBusy(submitButton,false,"Unlock Dashboard");
+        setBusy(submitButton,false,"Unlock Panel");
       }
     });
   }
