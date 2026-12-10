@@ -91,7 +91,7 @@
 .abn-logout:hover{border-color:#00c8ff67;background:#0b2a43;color:#dcf7ff}
 .abn-logout:disabled{opacity:.55;cursor:wait}
 .abn-logout svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* Professional workspace notice */
+/* Animated, professional management-panel development notice */
 .abn-overlay{
   position:fixed;
   z-index:9999;
@@ -101,135 +101,195 @@
   justify-content:center;
   padding:18px;
   box-sizing:border-box;
-  background:rgba(2,10,22,.72);
+  background:rgba(2,10,22,.78);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
 }
-.abn-overlay.abn-show{display:flex;animation:noticeFade .16s ease-out both}
+.abn-overlay.abn-show{display:flex;animation:abnBackdropIn .22s ease-out both}
 .abn-modal{
-  width:min(100%,455px);
-  overflow:hidden;
+  position:relative;
+  width:min(100%,510px);
+  max-height:min(90vh,720px);
+  overflow:auto;
   padding:0;
-  border:1px solid #d9e1e9;
-  border-radius:12px;
+  border:1px solid #34516c;
+  border-radius:15px;
   background:#fff;
   color:#172b43;
-  box-shadow:0 22px 60px rgba(0,0,0,.3);
+  box-shadow:0 26px 78px rgba(0,0,0,.42);
   text-align:left;
-  animation:noticeFade .16s ease-out both;
+  animation:abnNoticeIn .38s cubic-bezier(.2,.75,.25,1) both;
+}
+.abn-modal:before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#0b5d91 0%,#00a5c8 45%,#0b5d91 100%);
+  background-size:200% 100%;
+  animation:abnTopLine 4.5s ease-in-out infinite;
 }
 .abn-notice-header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-  padding:17px 21px;
-  border-bottom:1px solid #e4e9ef;
-  background:#f8fafc;
+  gap:14px;
+  padding:18px 23px;
+  border-bottom:1px solid #e4eaf0;
+  background:#f9fbfd;
 }
 .abn-notice-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.abn-notice-logo{
-  display:grid;
-  place-items:center;
-  flex:0 0 34px;
-  width:34px;
-  height:34px;
-  border:1px solid #c9d9e8;
-  border-radius:8px;
-  background:#eaf2f9;
-  color:#123b61;
-  font-size:14px;
-  font-weight:850;
-}
-.abn-notice-brand strong{
-  display:block;
-  color:#183653;
-  font-size:9px;
-  font-weight:850;
-  letter-spacing:1.35px;
-}
-.abn-notice-brand small{
-  display:block;
-  margin-top:3px;
-  color:#71849a;
-  font-size:8px;
-  font-weight:650;
-  letter-spacing:.9px;
-}
-.abn-notice-ref{
-  color:#71849a;
+.abn-notice-brand img{width:37px;height:37px;object-fit:contain;flex:0 0 37px}
+.abn-notice-brand strong{display:block;color:#173653;font-size:9px;font-weight:850;letter-spacing:1.4px}
+.abn-notice-brand small{display:block;margin-top:3px;color:#72869a;font-size:8px;font-weight:650;letter-spacing:.9px}
+.abn-live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  flex:0 0 auto;
+  padding:7px 9px;
+  border:1px solid #e7d9b6;
+  border-radius:6px;
+  background:#fffaf0;
+  color:#856a31;
   font-size:7px;
   font-weight:850;
-  letter-spacing:1px;
-  text-align:right;
+  letter-spacing:.85px;
   white-space:nowrap;
 }
-.abn-notice-body{padding:24px 24px 19px}
+.abn-live-badge i{
+  width:6px;height:6px;border-radius:50%;
+  background:#d2a54d;
+  box-shadow:0 0 0 3px rgba(210,165,77,.13);
+  animation:abnStatusPulse 2.2s ease-in-out infinite;
+}
+.abn-notice-body{padding:25px 25px 21px}
+.abn-notice-icon{
+  display:grid;
+  place-items:center;
+  width:43px;height:43px;
+  margin-bottom:17px;
+  border:1px solid #d5e4ee;
+  border-radius:10px;
+  background:#f0f6fa;
+  color:#236184;
+}
+.abn-notice-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .abn-notice-kicker{
-  color:#27718f;
+  color:#26718d;
   font-size:8px;
   font-weight:850;
   letter-spacing:1.45px;
 }
 .abn-modal h2{
-  margin:8px 0 8px;
-  color:#152e49;
-  font-size:23px;
-  font-weight:750;
-  line-height:1.25;
-  letter-spacing:-.45px;
+  margin:8px 0 9px;
+  color:#152f4a;
+  font-size:clamp(21px,4vw,26px);
+  font-weight:760;
+  line-height:1.22;
+  letter-spacing:-.55px;
 }
 .abn-modal .abn-notice-copy{
   max-width:none;
   margin:0;
-  color:#60748a;
+  color:#5f748a;
   font-size:11px;
-  line-height:1.75;
+  line-height:1.8;
 }
-.abn-notice-details{
-  margin-top:18px;
-  border:1px solid #e1e8ef;
-  border-radius:8px;
-  background:#f8fafc;
+.abn-work-status{
+  margin-top:20px;
+  overflow:hidden;
+  border:1px solid #dfe7ee;
+  border-radius:9px;
+  background:#fbfcfd;
 }
-.abn-notice-row{
+.abn-work-status-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  padding:11px 12px;
-  color:#536980;
-  font-size:10px;
+  padding:11px 13px;
+  border-bottom:1px solid #e5ebf1;
+  background:#f4f7fa;
 }
-.abn-notice-row+.abn-notice-row{border-top:1px solid #e5ebf1}
-.abn-notice-row strong{font-size:9px;font-weight:800;white-space:nowrap}
-.abn-notice-row .available{color:#277a5b}
-.abn-notice-row .in-progress{color:#7b6b43}
+.abn-work-status-heading>span{color:#637990;font-size:8px;font-weight:850;letter-spacing:1.05px}
+.abn-work-status-heading>strong{
+  display:inline-flex;align-items:center;gap:6px;
+  color:#9a7635;font-size:8px;font-weight:850
+}
+.abn-work-status-heading>strong i{width:6px;height:6px;border-radius:50%;background:#d5a950}
+.abn-work-status-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:39px;
+  padding:8px 13px;
+}
+.abn-work-status-row+.abn-work-status-row{border-top:1px solid #edf1f4}
+.abn-work-status-icon{
+  display:grid;place-items:center;flex:0 0 17px;
+  width:17px;height:17px;border-radius:50%;
+  font-size:10px;font-weight:900;
+}
+.abn-work-status-icon.complete{background:#e5f3ed;color:#2f825f}
+.abn-work-status-icon.pending{border:1px solid #d9bd80;background:#fffaf0}
+.abn-work-status-icon.pending span{width:5px;height:5px;border-radius:50%;background:#c79b48}
+.abn-work-status-label{flex:1;color:#50677e;font-size:10px}
+.abn-work-status-value{font-size:9px;font-weight:800;white-space:nowrap}
+.abn-work-status-value.complete{color:#348063}
+.abn-work-status-value.pending{color:#98753b}
+.abn-development-line{
+  height:3px;
+  margin-top:17px;
+  overflow:hidden;
+  border-radius:99px;
+  background:#e9eff4;
+}
+.abn-development-line span{
+  display:block;
+  width:43%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#0a6794,#38b8cb);
+  animation:abnWorkLine 3.8s ease-in-out infinite;
+}
 .abn-continue{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
   width:100%;
   margin-top:19px;
   padding:12px 16px;
   border:1px solid #0b5d91;
-  border-radius:7px;
+  border-radius:8px;
   background:#0b5d91;
   color:#fff;
   font-size:10px;
   font-weight:800;
   cursor:pointer;
-  transition:background .16s,border-color .16s;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
   box-shadow:none;
 }
-.abn-continue:hover{background:#084c78;border-color:#084c78;filter:none;transform:none}
+.abn-continue:hover{background:#084c78;border-color:#084c78;filter:none;transform:translateY(-1px)}
+.abn-continue span{font-size:15px;font-weight:500;transition:transform .18s ease}
+.abn-continue:hover span{transform:translateX(3px)}
 .abn-modal .abn-notice-foot{
   margin:12px 0 0;
-  color:#8a9aac;
+  color:#8798a8;
   font-size:8px;
-  line-height:1.5;
+  line-height:1.6;
   text-align:center;
 }
-@keyframes noticeFade{from{opacity:0}to{opacity:1}}
+@keyframes abnBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes abnNoticeIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes abnTopLine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes abnStatusPulse{0%,100%{box-shadow:0 0 0 3px rgba(210,165,77,.13)}50%{box-shadow:0 0 0 5px rgba(210,165,77,.04)}}
+@keyframes abnWorkLine{0%{transform:translateX(-110%)}50%{transform:translateX(90%)}100%{transform:translateX(245%)}}
 @media(max-width:1000px){.abn-layout{grid-template-columns:215px minmax(0,1fr)}.abn-sidebar{padding-inline:13px}.abn-main{padding-inline:24px}.abn-wallet{padding:20px}.abn-wallets{gap:12px}}
 @media(max-width:760px){.abn-layout{grid-template-columns:1fr}.abn-sidebar{position:relative;height:auto;padding:13px 16px 12px;border-right:0;border-bottom:1px solid var(--abn-line)}.abn-side-brand{padding:0 2px 12px}.abn-side-brand img{width:35px;height:35px}.abn-side-label,.abn-sidebar-spacer,.abn-side-security,.abn-side-foot{display:none}.abn-nav{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.abn-nav::-webkit-scrollbar{display:none}.abn-nav a{flex:0 0 auto;min-height:36px;padding:0 11px;font-size:10px}.abn-nav a svg{width:14px;height:14px}.abn-main{padding:17px 16px 25px}.abn-topbar{padding-bottom:15px}.abn-welcome{margin-top:19px;padding:26px 23px}.abn-details-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.abn-topbar{align-items:flex-start}.abn-top-actions{gap:7px}.abn-top-status{padding:7px 8px;font-size:8px}.abn-user-chip{padding:4px 8px 4px 4px}.abn-user-chip strong{font-size:9px}.abn-user-avatar{width:26px;height:26px}.abn-welcome{padding:23px 19px}.abn-welcome-mark{flex-basis:49px;width:49px;height:49px;border-radius:15px}.abn-welcome-mark svg{width:23px;height:23px}.abn-overview-strip{grid-template-columns:1fr;gap:8px;margin-bottom:25px}.abn-overview-item{padding:12px}.abn-wallets{grid-template-columns:1fr}.abn-wallet{min-height:0;padding:20px}.abn-amount{font-size:38px}.abn-section-head{align-items:flex-start}.abn-section-head h2{font-size:19px}.abn-currency{padding:6px 8px;font-size:8px}.abn-meta-grid{gap:12px}.abn-footer{align-items:flex-start;flex-direction:column}.abn-modal{padding:25px 20px;border-radius:21px}}
-@media(prefers-reduced-motion:reduce){.abn-wallet,.abn-modal,.abn-overlay{animation:none!important}.abn-wallet,.abn-logout,.abn-continue{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.abn-wallet,.abn-modal,.abn-overlay,.abn-live-badge i,.abn-development-line span,.abn-modal:before{animation:none!important}.abn-wallet,.abn-logout,.abn-continue{transition:none!important}}
 
 /* Mask the numeric access code without triggering browser password autofill */
 #vx-access-code{-webkit-text-security:disc;text-security:disc;text-align:center!important;letter-spacing:.55em!important;font-size:19px!important;font-weight:800!important}
@@ -266,34 +326,9 @@
   border-bottom:1px solid #e6edf4;
   background:#fff;
 }
-.paypal-brand{display:flex;align-items:center;gap:8px}
-.paypal-symbol{
-  position:relative;
-  display:inline-block;
-  width:25px;
-  height:27px;
-  overflow:hidden;
-}
-.paypal-symbol b,.paypal-symbol i{
-  position:absolute;
-  top:-5px;
-  left:1px;
-  font-family:Arial,sans-serif;
-  font-size:31px;
-  font-style:normal;
-  font-weight:900;
-  line-height:1;
-  transform:skew(-10deg);
-}
-.paypal-symbol b{color:#003087;left:0;top:-2px}
-.paypal-symbol i{color:#009cde;left:7px;top:3px}
-.paypal-wordmark{
-  color:#003087;
-  font-family:Arial,sans-serif;
-  font-size:24px;
-  font-weight:750;
-  letter-spacing:-1.2px;
-}
+.paypal-brand{display:flex;align-items:center;gap:8px;height:30px}
+.paypal-mark-img{display:block;width:25px;height:28px;object-fit:contain}
+.paypal-wordmark-img{display:block;width:82px;height:auto;max-height:26px;object-fit:contain;object-position:left center}
 .paypal-business-badge{
   padding:6px 9px;
   border:1px solid #d9e5f1;
@@ -400,4 +435,11 @@
   .paypal-card-footer{padding-inline:17px}
   .paypal-disclaimer{padding-inline:17px}
   .paypal-balance-value strong{font-size:36px}
+}
+
+@media(max-width:560px){
+  .abn-notice-header{padding:14px 16px}
+  .abn-notice-body{padding:20px 17px 17px}
+  .abn-live-badge{font-size:6px;padding:6px 7px}
+  .abn-work-status-row{padding:8px 10px}
 }
