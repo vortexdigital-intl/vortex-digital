@@ -94,7 +94,7 @@
             <p class="abn-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Your personal balance is shown as a dashboard reference.</span></p>
           </article>
 
-          <article class="abn-wallet abn-company abn-paypal-card" aria-label="PayPal-style company balance reference">
+          <article class="abn-wallet abn-company abn-paypal-card" aria-label="Vortex Digital company account">
             <div class="paypal-card-top">
               <div class="paypal-brand" aria-label="PayPal">
                 <img class="paypal-mark-img" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg" alt="" aria-hidden="true">
@@ -109,23 +109,29 @@
             </div>
             <div class="paypal-balance-area">
               <div class="paypal-balance-heading">
-                <span>Balance reference</span>
-                <span class="paypal-currency">USD <b>⌄</b></span>
+                <span>Available balance</span>
+                <span class="paypal-currency">USD</span>
               </div>
-              <div class="paypal-balance-value">
-                <span class="paypal-dollar">$</span>
-                <strong id="abn-company-balance">—</strong>
+              <div class="paypal-protected" id="abn-company-protected">
+                <div class="paypal-hidden-value" aria-label="Balance hidden">••••••••</div>
+                <p>Company balance is protected</p>
+                <button class="paypal-view-button" id="abn-company-view" type="button">Verify code to view balance <span aria-hidden="true">→</span></button>
               </div>
-              <div class="paypal-balance-caption">Company funds · Manually maintained figure</div>
+              <div class="paypal-visible" id="abn-company-visible" hidden>
+                <div class="paypal-balance-value">
+                  <span class="paypal-dollar">$</span>
+                  <strong id="abn-company-balance">—</strong>
+                </div>
+                <button class="paypal-hide-button" id="abn-company-hide" type="button">Hide balance <span aria-hidden="true">⌃</span></button>
+              </div>
             </div>
             <div class="paypal-card-footer">
               <div class="paypal-holder">
                 <span>ACCOUNT HOLDER</span>
                 <strong>Vortex Digital</strong>
               </div>
-              <span class="paypal-reference-pill">REFERENCE ONLY</span>
+              <span class="paypal-reference-pill">PRIVATE VIEW</span>
             </div>
-            <p class="paypal-disclaimer" id="abn-company-note">This is a manually maintained reference display, not a live PayPal balance or connected PayPal account.</p>
           </article>
         </div>
       </section>
@@ -198,6 +204,30 @@
       </div>
     </section>
   </div>
+ 
+  <div class="abn-company-access-overlay" id="abn-company-access-overlay" role="dialog" aria-modal="true" aria-labelledby="abn-company-access-title" aria-hidden="true">
+    <section class="abn-company-access-modal">
+      <header class="abn-company-access-header">
+        <div class="paypal-brand" aria-label="PayPal">
+          <img class="paypal-mark-img" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg" alt="" aria-hidden="true">
+          <img class="paypal-wordmark-img" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal">
+        </div>
+        <button class="abn-company-access-close" id="abn-company-access-close" type="button" aria-label="Close">×</button>
+      </header>
+      <div class="abn-company-access-body">
+        <div class="abn-company-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v2"/></svg></div>
+        <h2 id="abn-company-access-title">Verify your identity</h2>
+        <p>Enter your six-digit access code again to view the Vortex Digital company balance.</p>
+        <form id="abn-company-access-form" autocomplete="off" novalidate>
+          <label for="abn-company-code">Access Code</label>
+          <input id="abn-company-code" name="company-access-code" type="text" inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" autocomplete="off" placeholder="••••••" required>
+          <button class="abn-company-verify" id="abn-company-verify" type="submit">Verify and view balance</button>
+          <p class="abn-company-error" id="abn-company-error" role="alert" aria-live="polite"></p>
+        </form>
+        <div class="abn-company-secure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Your balance will be hidden again automatically.</div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -215,25 +245,41 @@
   const endpoint="https://hifyhtrjhxdmnujnviyh.supabase.co/functions/v1/aban-panel-access";
   const publishableKey="sb_publishable_IE6vLS4nrbFLYluIR7q15Q__YRg1IeK";
 
+  const companyAccess=document.getElementById("abn-company-access-overlay");
+  const companyAccessForm=document.getElementById("abn-company-access-form");
+  const companyCode=document.getElementById("abn-company-code");
+  const companyError=document.getElementById("abn-company-error");
+  const companyVerify=document.getElementById("abn-company-verify");
+  const companyView=document.getElementById("abn-company-view");
+  const companyHide=document.getElementById("abn-company-hide");
+  const companyProtected=document.getElementById("abn-company-protected");
+  const companyVisible=document.getElementById("abn-company-visible");
+  const companyAmount=document.getElementById("abn-company-balance");
+  const companyClose=document.getElementById("abn-company-access-close");
+  let companyHideTimer=null;
+
   function showError(message){if(errorBox)errorBox.textContent=message||"";}
-  function setBusy(busy){
-    if(!submitButton)return;
-    submitButton.disabled=busy;
-    submitButton.setAttribute("aria-busy",busy?"true":"false");
-    const label=submitButton.querySelector("[data-submit-label]");
-    if(label)label.textContent=busy?"Verifying code…":"Unlock Dashboard";
+  function setBusy(button,busy,label){
+    if(!button)return;
+    button.disabled=busy;
+    button.setAttribute("aria-busy",busy?"true":"false");
+    if(label)button.textContent=busy?"Verifying…":label;
   }
   function money(value){
     const amount=Number(value);
     return Number.isFinite(amount)&&amount>=0?amount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"0.00";
   }
-  function applyData(data){
+  function applyPersonalData(data){
     const personal=document.getElementById("abn-personal-balance");
-    const company=document.getElementById("abn-company-balance");
-    const note=document.getElementById("abn-company-note");
     if(personal)personal.textContent=money(data.personal_balance);
-    if(company)company.textContent=money(data.company_balance);
-    if(note&&typeof data.balance_note==="string")note.textContent=data.balance_note;
+  }
+  async function verifyCode(code,purpose){
+    return fetch(endpoint,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":publishableKey},
+      cache:"no-store",
+      body:JSON.stringify({code:code,purpose:purpose})
+    });
   }
   function showNotice(){
     if(!overlay)return;
@@ -246,21 +292,62 @@
     overlay.classList.remove("abn-show");
     overlay.setAttribute("aria-hidden","true");
   }
+  function openCompanyAccess(){
+    if(!companyAccess)return;
+    companyError.textContent="";
+    companyCode.value="";
+    companyAccess.classList.add("open");
+    companyAccess.setAttribute("aria-hidden","false");
+    window.setTimeout(function(){companyCode.focus();},30);
+  }
+  function closeCompanyAccess(){
+    if(!companyAccess)return;
+    companyAccess.classList.remove("open");
+    companyAccess.setAttribute("aria-hidden","true");
+    if(companyCode)companyCode.value="";
+    if(companyError)companyError.textContent="";
+  }
+  function hideCompanyBalance(){
+    if(companyHideTimer){window.clearTimeout(companyHideTimer);companyHideTimer=null;}
+    if(companyAmount)companyAmount.textContent="—";
+    if(companyVisible)companyVisible.hidden=true;
+    if(companyProtected)companyProtected.hidden=false;
+    closeCompanyAccess();
+  }
+  function revealCompanyBalance(value){
+    if(companyAmount)companyAmount.textContent=money(value);
+    if(companyProtected)companyProtected.hidden=true;
+    if(companyVisible)companyVisible.hidden=false;
+    closeCompanyAccess();
+    if(companyHideTimer)window.clearTimeout(companyHideTimer);
+    companyHideTimer=window.setTimeout(hideCompanyBalance,60000);
+  }
   function lockDashboard(){
     hideNotice();
+    hideCompanyBalance();
     if(content)content.style.display="none";
     if(lock)lock.style.display="grid";
     if(codeInput){codeInput.value="";codeInput.focus();}
     const personal=document.getElementById("abn-personal-balance");
-    const company=document.getElementById("abn-company-balance");
     if(personal)personal.textContent="—";
-    if(company)company.textContent="—";
     showError("");
   }
 
   if(continueButton)continueButton.addEventListener("click",hideNotice);
   if(overlay)overlay.addEventListener("click",function(event){if(event.target===overlay)hideNotice();});
-  document.addEventListener("keydown",function(event){if(event.key==="Escape")hideNotice();});
+  if(companyView)companyView.addEventListener("click",openCompanyAccess);
+  if(companyHide)companyHide.addEventListener("click",hideCompanyBalance);
+  if(companyClose)companyClose.addEventListener("click",closeCompanyAccess);
+  if(companyAccess)companyAccess.addEventListener("click",function(event){if(event.target===companyAccess)closeCompanyAccess();});
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"){
+      hideNotice();
+      closeCompanyAccess();
+    }
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)hideCompanyBalance();
+  });
 
   if(form){
     form.addEventListener("submit",async function(event){
@@ -273,14 +360,9 @@
         codeInput.focus();
         return;
       }
-      setBusy(true);
+      setBusy(submitButton,true,"Unlock Dashboard");
       try{
-        const response=await fetch(endpoint,{
-          method:"POST",
-          headers:{"Content-Type":"application/json","apikey":publishableKey},
-          cache:"no-store",
-          body:JSON.stringify({code:code})
-        });
+        const response=await verifyCode(code,"workspace");
         const result=await response.json().catch(function(){return {};});
         if(response.status===429){
           showError("Too many incorrect attempts. Please try again after 15 minutes.");
@@ -295,7 +377,8 @@
           codeInput.focus();
           return;
         }
-        applyData(result.data);
+        applyPersonalData(result.data);
+        hideCompanyBalance();
         if(lock)lock.style.display="none";
         if(content)content.style.display="block";
         codeInput.value="";
@@ -305,7 +388,43 @@
         console.error("Aban access verification failed:",error);
         showError("Connection issue. Please check your internet and try again.");
       }finally{
-        setBusy(false);
+        setBusy(submitButton,false,"Unlock Dashboard");
+      }
+    });
+  }
+
+  if(companyAccessForm){
+    companyAccessForm.addEventListener("submit",async function(event){
+      event.preventDefault();
+      if(companyVerify.disabled)return;
+      const code=companyCode.value.trim();
+      companyError.textContent="";
+      if(!/^\d{6}$/.test(code)){
+        companyError.textContent="Enter your six-digit access code.";
+        companyCode.focus();
+        return;
+      }
+      setBusy(companyVerify,true,"Verify and view balance");
+      try{
+        const response=await verifyCode(code,"company_balance");
+        const result=await response.json().catch(function(){return {};});
+        if(response.status===429){
+          companyError.textContent="Too many incorrect attempts. Try again after 15 minutes.";
+          companyCode.value="";
+          return;
+        }
+        if(!response.ok||!result.ok||!result.data||result.data.company_balance===undefined){
+          companyError.textContent=response.status===401?"Incorrect access code. Please try again.":"Could not verify access. Please retry.";
+          companyCode.value="";
+          companyCode.focus();
+          return;
+        }
+        revealCompanyBalance(result.data.company_balance);
+      }catch(error){
+        console.error("Company balance verification failed:",error);
+        companyError.textContent="Connection issue. Please try again.";
+      }finally{
+        setBusy(companyVerify,false,"Verify and view balance");
       }
     });
   }
@@ -313,6 +432,7 @@
   if(logoutButton)logoutButton.addEventListener("click",lockDashboard);
   document.querySelectorAll(".abn-nav a").forEach(function(link){
     link.addEventListener("click",function(){
+      hideCompanyBalance();
       document.querySelectorAll(".abn-nav a").forEach(function(item){item.classList.remove("abn-nav-active");item.removeAttribute("aria-current");});
       link.classList.add("abn-nav-active");
       link.setAttribute("aria-current","page");
@@ -321,6 +441,7 @@
   window.addEventListener("pageshow",function(){if(content&&content.style.display==="block")lockDashboard();});
   if(lock)lock.style.display="grid";
   if(content)content.style.display="none";
+  hideCompanyBalance();
 })();
 </script>
 </body>
