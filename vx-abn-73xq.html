@@ -96,9 +96,9 @@
 
           <article class="abn-wallet abn-company abn-paypal-card" aria-label="PayPal-style company balance reference">
             <div class="paypal-card-top">
-              <div class="paypal-brand">
-                <span class="paypal-symbol" aria-hidden="true"><b>P</b><i>P</i></span>
-                <span class="paypal-wordmark">PayPal</span>
+              <div class="paypal-brand" aria-label="PayPal">
+                <img class="paypal-mark-img" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg" alt="" aria-hidden="true">
+                <img class="paypal-wordmark-img" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal">
               </div>
               <span class="paypal-business-badge">BUSINESS</span>
             </div>
@@ -159,24 +159,42 @@
     <section class="abn-modal">
       <header class="abn-notice-header">
         <div class="abn-notice-brand">
-          <span class="abn-notice-logo" aria-hidden="true">V</span>
+          <img src="logo.png.jpeg" alt="Vortex Digital">
           <span><strong>VORTEX DIGITAL</strong><small>MANAGEMENT WORKSPACE</small></span>
         </div>
-        <span class="abn-notice-ref">WORKSPACE NOTICE</span>
+        <span class="abn-live-badge"><i aria-hidden="true"></i> IN DEVELOPMENT</span>
       </header>
 
       <div class="abn-notice-body">
-        <span class="abn-notice-kicker">ACCOUNT UPDATE</span>
-        <h2 id="abn-wip-title">Your management workspace</h2>
-        <p class="abn-notice-copy">Welcome, Aban. Your account overview is available. Some management tools are still being prepared and will appear in your workspace when they are ready.</p>
+        <div class="abn-notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M6 16.5V5.8A1.8 1.8 0 0 1 7.8 4h8.4A1.8 1.8 0 0 1 18 5.8v10.7"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg>
+        </div>
+        <span class="abn-notice-kicker">MANAGEMENT PANEL UPDATE</span>
+        <h2 id="abn-wip-title">Your panel is currently in development</h2>
+        <p class="abn-notice-copy">Aban, we're actively working on your management workspace. Your account overview is available now. Additional management tools are being configured and will be added here as they are completed.</p>
 
-        <div class="abn-notice-details">
-          <div class="abn-notice-row"><span>Account overview</span><strong class="available">Available</strong></div>
-          <div class="abn-notice-row"><span>Additional management tools</span><strong class="in-progress">In development</strong></div>
+        <div class="abn-work-status">
+          <div class="abn-work-status-heading"><span>DEVELOPMENT STATUS</span><strong><i aria-hidden="true"></i> In progress</strong></div>
+          <div class="abn-work-status-row">
+            <span class="abn-work-status-icon complete" aria-hidden="true">✓</span>
+            <span class="abn-work-status-label">Account access</span>
+            <strong class="abn-work-status-value complete">Active</strong>
+          </div>
+          <div class="abn-work-status-row">
+            <span class="abn-work-status-icon complete" aria-hidden="true">✓</span>
+            <span class="abn-work-status-label">Account overview</span>
+            <strong class="abn-work-status-value complete">Available</strong>
+          </div>
+          <div class="abn-work-status-row">
+            <span class="abn-work-status-icon pending" aria-hidden="true"><span></span></span>
+            <span class="abn-work-status-label">Management tools</span>
+            <strong class="abn-work-status-value pending">In development</strong>
+          </div>
         </div>
 
-        <button class="abn-continue" type="button" id="abn-wip-continue">Continue to dashboard</button>
-        <p class="abn-notice-foot">Vortex Digital · Driven By Innovation</p>
+        <div class="abn-development-line" aria-label="Development is in progress"><span></span></div>
+        <button class="abn-continue" type="button" id="abn-wip-continue">Continue to dashboard <span aria-hidden="true">→</span></button>
+        <p class="abn-notice-foot">No action is required from your side. We'll add the remaining tools here.</p>
       </div>
     </section>
   </div>
