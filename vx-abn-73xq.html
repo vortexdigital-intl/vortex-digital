@@ -361,16 +361,50 @@
   function applyPersonalData(data){
     const personal=document.getElementById("abn-personal-balance");
     if(personal)personal.textContent=money(data.personal_balance);
+
     const workforce=data.workforce&&typeof data.workforce==="object"?data.workforce:null;
     if(workforce){
       const working=document.getElementById("abn-working-now");
       const off=document.getElementById("abn-off-duty");
       const total=document.getElementById("abn-total-employees");
+      const developers=document.getElementById("abn-web-developers");
       const shift=document.getElementById("abn-night-shift-start");
+      const lead=document.getElementById("abn-management-lead");
+      const leadTitle=document.getElementById("abn-management-title");
+      const leadStatus=document.getElementById("abn-management-status");
       if(working)working.textContent=Number(workforce.working_now)||0;
       if(off)off.textContent=Number(workforce.off_duty)||0;
       if(total)total.textContent=Number(workforce.total_employees)||0;
+      if(developers)developers.textContent=Number(workforce.web_developers_working)||0;
       if(shift&&typeof workforce.night_shift_start==="string")shift.textContent=workforce.night_shift_start;
+      if(lead&&typeof workforce.management_lead==="string")lead.textContent=workforce.management_lead;
+      if(leadTitle&&typeof workforce.management_lead_title==="string")leadTitle.textContent=workforce.management_lead_title;
+      if(leadStatus&&typeof workforce.management_lead_status==="string")leadStatus.textContent=workforce.management_lead_status+".";
+    }
+
+    const meeting=data.team_meeting&&typeof data.team_meeting==="object"?data.team_meeting:null;
+    const meetingCard=document.getElementById("abn-team-meeting");
+    if(meeting&&meetingCard){
+      const fields={
+        "abn-meeting-topic":meeting.meeting_topic,
+        "abn-meeting-employee":meeting.employee_name,
+        "abn-meeting-department":meeting.department,
+        "abn-meeting-date":meeting.meeting_date,
+        "abn-meeting-time":meeting.meeting_time,
+        "abn-meeting-assigned-by":meeting.assigned_by,
+        "abn-meeting-assigned-role":meeting.assigned_by_title,
+        "abn-meeting-responsibility":meeting.responsibility,
+        "abn-meeting-status":meeting.status
+      };
+      Object.keys(fields).forEach(function(id){
+        const node=document.getElementById(id);
+        if(node&&typeof fields[id]==="string")node.textContent=fields[id];
+      });
+      const location=document.getElementById("abn-meeting-location");
+      if(location&&typeof meeting.location_url==="string"&&meeting.location_url.indexOf("https://")===0){
+        location.href=meeting.location_url;
+      }
+      meetingCard.hidden=false;
     }
   }
   async function verifyCode(code,purpose){
