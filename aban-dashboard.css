@@ -818,3 +818,165 @@ body{margin:0;min-height:100vh;background:#061326;color:var(--abn-text);font-fam
   .abn-workforce-metric-label{font-size:7px}
   .abn-workforce-metric-value{font-size:21px}
 }
+
+
+/* Workforce and meeting assignment details */
+.abn-workforce-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.abn-workforce-management{
+  margin-top:12px;
+  padding:12px 14px;
+  border:1px solid rgba(80,155,190,.2);
+  border-radius:10px;
+  background:rgba(9,39,61,.45);
+}
+.abn-workforce-management-label{
+  display:block;
+  margin-bottom:7px;
+  color:#75cfe2;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.25px;
+}
+.abn-workforce-management>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.abn-workforce-management>div strong{color:#edf6fc;font-size:13px;font-weight:800}
+.abn-workforce-management>div span{color:#a0b4c7;font-size:10px}
+.abn-workforce-management p{margin:4px 0 0;color:#819ab0;font-size:9px}
+.abn-meeting-card{
+  margin:20px 0 26px;
+  padding:20px;
+  border:1px solid #294966;
+  border-radius:14px;
+  background:linear-gradient(145deg,#0d2947,#081d34);
+  box-shadow:0 14px 35px rgba(0,0,0,.17);
+}
+.abn-meeting-card[hidden]{display:none!important}
+.abn-meeting-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:16px;
+}
+.abn-meeting-eyebrow{
+  display:block;
+  margin-bottom:5px;
+  color:#76d7e9;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.abn-meeting-header h2{
+  margin:0;
+  color:#f2f7fc;
+  font-size:20px;
+  font-weight:760;
+  letter-spacing:-.35px;
+}
+.abn-meeting-header p{margin:5px 0 0;color:#97adc2;font-size:10px;line-height:1.6}
+.abn-meeting-status{
+  display:inline-flex;
+  align-items:center;
+  flex:0 0 auto;
+  padding:7px 10px;
+  border:1px solid rgba(93,194,162,.28);
+  border-radius:999px;
+  background:rgba(28,121,94,.13);
+  color:#8ce0c2;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:.8px;
+}
+.abn-meeting-topic{
+  padding:14px 15px;
+  border:1px solid rgba(98,169,205,.23);
+  border-radius:10px;
+  background:rgba(4,19,35,.5);
+}
+.abn-meeting-topic span,.abn-meeting-responsibility>span{
+  display:block;
+  margin-bottom:6px;
+  color:#83cfe0;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.15px;
+}
+.abn-meeting-topic strong{
+  display:block;
+  color:#f3f8fc;
+  font-size:17px;
+  font-weight:780;
+  letter-spacing:-.2px;
+}
+.abn-meeting-details{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 14px;
+  margin-top:11px;
+  padding:4px 14px;
+  border:1px solid rgba(126,166,197,.16);
+  border-radius:10px;
+  background:rgba(5,19,35,.35);
+}
+.abn-meeting-detail{min-width:0;padding:11px 0;border-bottom:1px solid rgba(126,166,197,.13)}
+.abn-meeting-detail:nth-last-child(-n+1){border-bottom:0}
+.abn-meeting-detail span{
+  display:block;
+  margin-bottom:4px;
+  color:#8fa8bd;
+  font-size:8px;
+  font-weight:750;
+  letter-spacing:.45px;
+}
+.abn-meeting-detail strong{
+  display:block;
+  color:#e8f1f8;
+  font-size:10px;
+  font-weight:750;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.abn-meeting-responsibility{
+  margin-top:11px;
+  padding:13px 14px;
+  border-left:2px solid #58bcd4;
+  border-radius:0 9px 9px 0;
+  background:rgba(15,58,82,.35);
+}
+.abn-meeting-responsibility p{margin:0;color:#afc1d1;font-size:10px;line-height:1.7}
+.abn-meeting-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:15px;
+}
+.abn-meeting-note{color:#8299ad;font-size:8px;line-height:1.5}
+.abn-meeting-location{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:38px;
+  padding:0 14px;
+  border:1px solid #2e83a7;
+  border-radius:8px;
+  background:#0b5277;
+  color:#f0fbff;
+  font-size:9px;
+  font-weight:850;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .18s,border-color .18s;
+}
+.abn-meeting-location:hover{background:#0c648d;border-color:#62c7e2}
+.abn-meeting-location svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){
+  .abn-workforce-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .abn-meeting-card{padding:15px;margin:17px 0 21px}
+  .abn-meeting-header h2{font-size:18px}
+  .abn-meeting-details{gap:0 10px;padding:3px 11px}
+  .abn-meeting-detail strong{font-size:9px}
+  .abn-meeting-footer{align-items:flex-start;flex-direction:column}
+  .abn-meeting-location{width:100%}
+}
