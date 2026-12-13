@@ -653,3 +653,168 @@ body{margin:0;min-height:100vh;background:#061326;color:var(--abn-text);font-fam
   .abn-company-access-overlay,.abn-company-access-modal{animation:none!important}
   .abn-view-button,.paypal-hide-button,.abn-company-verify{transition:none!important}
 }
+
+
+/* Workforce overview — Aban management dashboard */
+.abn-workforce{
+  margin:24px 0 28px;
+  padding:20px;
+  border:1px solid #244562;
+  border-radius:14px;
+  background:linear-gradient(145deg,#0c2743,#081d34);
+  box-shadow:0 12px 32px rgba(0,0,0,.16);
+}
+.abn-workforce-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:17px;
+}
+.abn-workforce-eyebrow{
+  display:block;
+  margin-bottom:5px;
+  color:#74cfe2;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.55px;
+  text-transform:uppercase;
+}
+.abn-workforce-title{
+  margin:0;
+  color:#f1f6fb;
+  font-size:19px;
+  font-weight:760;
+  letter-spacing:-.35px;
+}
+.abn-workforce-copy{
+  margin:5px 0 0;
+  color:#98adc2;
+  font-size:10px;
+  line-height:1.6;
+}
+.abn-shift-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  flex:0 0 auto;
+  padding:7px 10px;
+  border:1px solid rgba(76,194,160,.27);
+  border-radius:999px;
+  background:rgba(31,130,100,.12);
+  color:#8ce0c2;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:.75px;
+  white-space:nowrap;
+}
+.abn-shift-badge i{
+  width:6px;height:6px;border-radius:50%;
+  background:#56d4a5;
+  box-shadow:0 0 0 3px rgba(86,212,165,.12);
+}
+.abn-workforce-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:11px;
+}
+.abn-workforce-metric{
+  min-width:0;
+  padding:14px 14px 13px;
+  border:1px solid rgba(126,166,197,.17);
+  border-radius:10px;
+  background:rgba(5,19,35,.48);
+}
+.abn-workforce-metric-label{
+  display:block;
+  color:#9cb1c5;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.45px;
+}
+.abn-workforce-metric-value{
+  display:block;
+  margin:7px 0 4px;
+  color:#eff8ff;
+  font-size:27px;
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-.8px;
+  font-variant-numeric:tabular-nums;
+}
+.abn-workforce-metric-description{
+  display:block;
+  color:#7f98af;
+  font-size:8px;
+  line-height:1.5;
+}
+.abn-workforce-metric.is-working .abn-workforce-metric-value{color:#7ee0bb}
+.abn-workforce-metric.is-off .abn-workforce-metric-value{color:#d6bd8b}
+.abn-workforce-shift{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:12px;
+  padding:12px 14px;
+  border:1px solid rgba(80,155,190,.2);
+  border-radius:10px;
+  background:rgba(9,39,61,.55);
+}
+.abn-workforce-shift-main{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+.abn-workforce-shift-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;height:34px;
+  border:1px solid rgba(106,191,216,.25);
+  border-radius:9px;
+  background:rgba(27,101,133,.18);
+  color:#8dd7eb;
+}
+.abn-workforce-shift-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.abn-workforce-shift-copy strong{
+  display:block;
+  color:#eaf4fc;
+  font-size:10px;
+  font-weight:800;
+}
+.abn-workforce-shift-copy span{
+  display:block;
+  margin-top:2px;
+  color:#8fa8bd;
+  font-size:8px;
+}
+.abn-workforce-shift-time{
+  flex:0 0 auto;
+  color:#a5e7f1;
+  font-size:12px;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:560px){
+  .abn-workforce{padding:15px;margin:19px 0 22px}
+  .abn-workforce-head{gap:8px;margin-bottom:13px}
+  .abn-workforce-title{font-size:17px}
+  .abn-workforce-copy{font-size:9px}
+  .abn-shift-badge{padding:6px 8px;font-size:7px}
+  .abn-workforce-grid{gap:7px}
+  .abn-workforce-metric{padding:11px 9px}
+  .abn-workforce-metric-label{font-size:8px}
+  .abn-workforce-metric-value{font-size:23px}
+  .abn-workforce-metric-description{font-size:7px}
+  .abn-workforce-shift{padding:10px;gap:8px}
+  .abn-workforce-shift-icon{width:30px;height:30px;flex-basis:30px}
+  .abn-workforce-shift-time{font-size:11px}
+}
+@media(max-width:360px){
+  .abn-workforce-head{flex-direction:column}
+  .abn-workforce-metric{padding:10px 7px}
+  .abn-workforce-metric-label{font-size:7px}
+  .abn-workforce-metric-value{font-size:21px}
+}
