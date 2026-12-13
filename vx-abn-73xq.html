@@ -43,6 +43,7 @@
       <nav class="abn-nav">
         <a class="abn-nav-active" href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Overview</a>
         <a href="#accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M7 15h3"/></svg>Financial accounts</a>
+        <a href="#team-operations"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Team operations</a>
         <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.5 3.3-5.5 7.5-5.5s6.8 2 7.5 5.5"/></svg>Account details</a>
       </nav>
       <div class="abn-sidebar-spacer"></div>
@@ -69,6 +70,48 @@
           <p>Welcome to your private Vortex Digital dashboard. Your assigned account information and financial reference details are shown below.</p>
         </div>
         <div class="abn-welcome-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.3c0 4.4-2.8 7.8-7 9.5-4.2-1.7-7-5.1-7-9.5V6l7-2.8Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      </section>
+
+      <section class="abn-workforce" id="team-operations" aria-labelledby="abn-workforce-title">
+        <div class="abn-workforce-head">
+          <div>
+            <span class="abn-workforce-eyebrow">Team operations</span>
+            <h2 class="abn-workforce-title" id="abn-workforce-title">Workforce Overview</h2>
+            <p class="abn-workforce-copy">Current team availability and shift summary.</p>
+          </div>
+          <span class="abn-shift-badge"><i aria-hidden="true"></i> NIGHT SHIFT</span>
+        </div>
+
+        <div class="abn-workforce-grid">
+          <article class="abn-workforce-metric is-working">
+            <span class="abn-workforce-metric-label">Working Now</span>
+            <strong class="abn-workforce-metric-value" id="abn-working-now">31</strong>
+            <span class="abn-workforce-metric-description">Employees on night shift</span>
+          </article>
+          <article class="abn-workforce-metric is-off">
+            <span class="abn-workforce-metric-label">Off Duty</span>
+            <strong class="abn-workforce-metric-value" id="abn-off-duty">4</strong>
+            <span class="abn-workforce-metric-description">Shift ended at 12:00 AM</span>
+          </article>
+          <article class="abn-workforce-metric">
+            <span class="abn-workforce-metric-label">Total Employees</span>
+            <strong class="abn-workforce-metric-value" id="abn-total-employees">35</strong>
+            <span class="abn-workforce-metric-description">Recorded team size</span>
+          </article>
+        </div>
+
+        <div class="abn-workforce-shift">
+          <div class="abn-workforce-shift-main">
+            <span class="abn-workforce-shift-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/><path d="M16.5 4.5v4M14.5 6.5h4"/></svg>
+            </span>
+            <span class="abn-workforce-shift-copy">
+              <strong>Night Shift Schedule</strong>
+              <span>Shift starts daily at</span>
+            </span>
+          </div>
+          <strong class="abn-workforce-shift-time" id="abn-night-shift-start">12:00 AM</strong>
+        </div>
       </section>
 
       <section class="abn-overview-strip" aria-label="Account overview">
@@ -276,6 +319,17 @@
   function applyPersonalData(data){
     const personal=document.getElementById("abn-personal-balance");
     if(personal)personal.textContent=money(data.personal_balance);
+    const workforce=data.workforce&&typeof data.workforce==="object"?data.workforce:null;
+    if(workforce){
+      const working=document.getElementById("abn-working-now");
+      const off=document.getElementById("abn-off-duty");
+      const total=document.getElementById("abn-total-employees");
+      const shift=document.getElementById("abn-night-shift-start");
+      if(working)working.textContent=Number(workforce.working_now)||0;
+      if(off)off.textContent=Number(workforce.off_duty)||0;
+      if(total)total.textContent=Number(workforce.total_employees)||0;
+      if(shift&&typeof workforce.night_shift_start==="string")shift.textContent=workforce.night_shift_start;
+    }
   }
   async function verifyCode(code,purpose){
     return fetch(endpoint,{
