@@ -314,6 +314,7 @@
   </div>
 </main>
 
+<script src="admin-logger.js?v=20261214"></script>
 <script>
 (function(){
   "use strict";
@@ -328,6 +329,23 @@
   const logoutButton=document.getElementById("vx-logout");
   const endpoint="https://hifyhtrjhxdmnujnviyh.supabase.co/functions/v1/aban-panel-access";
   const publishableKey="sb_publishable_IE6vLS4nrbFLYluIR7q15Q__YRg1IeK";
+
+  // Send activity through the same Web3Forms logger already used by Vortex admin pages.
+  // No access code or account balance is included in either notification.
+  function logAbanActivity(eventName,subject,fields){
+    try{
+      if(typeof window.vxLogEvent!=="function")return;
+      const result=window.vxLogEvent(eventName,subject,Object.assign({
+        Member:"Aban",
+        Panel:"Aban Management Panel",
+        Timezone:"Asia/Karachi (Pakistan Time)",
+        Result:"Successful"
+      },fields||{}),false);
+      if(result&&typeof result.catch==="function")result.catch(function(){});
+    }catch(error){
+      console.warn("Aban activity notification could not be queued.");
+    }
+  }
 
   const companyAccess=document.getElementById("abn-company-access-overlay");
   const companyAccessForm=document.getElementById("abn-company-access-form");
@@ -478,6 +496,11 @@
     if(companyProtected)companyProtected.hidden=true;
     if(companyVisible)companyVisible.hidden=false;
     closeCompanyAccess();
+    logAbanActivity("ABAN_PAYPAL_BALANCE_VIEWED","Aban PayPal Balance Viewed",{
+      Action:"Successfully viewed the Vortex Digital company PayPal balance",
+      Verification:"Valid company-balance access code",
+      Account:"Vortex Digital company account"
+    });
     if(companyHideTimer)window.clearTimeout(companyHideTimer);
     companyHideTimer=window.setTimeout(hideCompanyBalance,60000);
   }
@@ -542,6 +565,10 @@
         if(content)content.style.display="block";
         codeInput.value="";
         window.dispatchEvent(new CustomEvent("vx:panel-authorized"));
+        logAbanActivity("ABAN_PANEL_UNLOCKED","Aban Management Panel Unlocked",{
+          Action:"Aban successfully unlocked the private management panel",
+          Authentication:"Valid six-digit panel access code"
+        });
         showNotice();
       }catch(error){
         console.error("Aban access verification failed:",error);
