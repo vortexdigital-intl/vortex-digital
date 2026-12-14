@@ -980,3 +980,42 @@ body{margin:0;min-height:100vh;background:#061326;color:var(--abn-text);font-fam
   .abn-meeting-footer{align-items:flex-start;flex-direction:column}
   .abn-meeting-location{width:100%}
 }
+
+
+/* Morning shift handover animation — subtle, professional, and reduced-motion aware */
+.abn-workforce-metric{
+  opacity:0;
+  animation:abnWorkforceCardIn .58s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.abn-workforce-metric:nth-child(1){animation-delay:.04s}
+.abn-workforce-metric:nth-child(2){animation-delay:.12s}
+.abn-workforce-metric:nth-child(3){animation-delay:.20s}
+.abn-workforce-metric:nth-child(4){animation-delay:.28s}
+.abn-workforce-shift,.abn-workforce-management{
+  animation:abnWorkforceCardIn .62s cubic-bezier(.2,.75,.25,1) .34s both;
+}
+.abn-shift-badge i{
+  animation:abnShiftPulse 2.2s ease-in-out infinite;
+}
+.abn-workforce-metric-value.abn-number-pop{
+  animation:abnMetricPop .42s cubic-bezier(.2,.8,.25,1);
+}
+@keyframes abnWorkforceCardIn{
+  from{opacity:0;transform:translateY(11px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes abnShiftPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(86,212,165,.12);opacity:1}
+  50%{box-shadow:0 0 0 6px rgba(86,212,165,.04);opacity:.78}
+}
+@keyframes abnMetricPop{
+  0%{transform:scale(.94);opacity:.72}
+  65%{transform:scale(1.045);opacity:1}
+  100%{transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .abn-workforce-metric,.abn-workforce-shift,.abn-workforce-management,
+  .abn-shift-badge i,.abn-workforce-metric-value.abn-number-pop{
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+}
