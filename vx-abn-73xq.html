@@ -77,21 +77,21 @@
           <div>
             <span class="abn-workforce-eyebrow">Team operations</span>
             <h2 class="abn-workforce-title" id="abn-workforce-title">Workforce Overview</h2>
-            <p class="abn-workforce-copy" id="abn-workforce-status-note">63 morning-shift employees are working. The previous night-shift team of 31 is now off duty.</p>
+            <p class="abn-workforce-copy" id="abn-workforce-status-note">31 night-shift employees are working, including 3 Web Developers. The previous morning-shift team of 63 is now off duty.</p>
           </div>
-          <span class="abn-shift-badge"><i aria-hidden="true"></i><span id="abn-current-shift-label">MORNING SHIFT</span></span>
+          <span class="abn-shift-badge"><i aria-hidden="true"></i><span id="abn-current-shift-label">NIGHT SHIFT</span></span>
         </div>
 
         <div class="abn-workforce-grid">
           <article class="abn-workforce-metric is-working">
             <span class="abn-workforce-metric-label">Working Now</span>
             <strong class="abn-workforce-metric-value" id="abn-working-now">63</strong>
-            <span class="abn-workforce-metric-description">Employees on morning shift</span>
+            <span class="abn-workforce-metric-description">Employees on night shift</span>
           </article>
           <article class="abn-workforce-metric is-off">
             <span class="abn-workforce-metric-label">Off Duty</span>
             <strong class="abn-workforce-metric-value" id="abn-off-duty">31</strong>
-            <span class="abn-workforce-metric-description">Previous night shift has ended</span>
+            <span class="abn-workforce-metric-description">Morning shift has ended</span>
           </article>
           <article class="abn-workforce-metric">
             <span class="abn-workforce-metric-label">Total Employees</span>
@@ -99,19 +99,19 @@
             <span class="abn-workforce-metric-description">Across all departments</span>
           </article>
           <article class="abn-workforce-metric is-off">
-            <span class="abn-workforce-metric-label">Web Developers · Off Duty</span>
+            <span class="abn-workforce-metric-label">Web Developers · Working</span>
             <strong class="abn-workforce-metric-value" id="abn-web-developers">3</strong>
-            <span class="abn-workforce-metric-description" id="abn-web-developers-description">Included in the completed night shift</span>
+            <span class="abn-workforce-metric-description" id="abn-web-developers-description">Working · included in night-shift count</span>
           </article>
         </div>
 
         <div class="abn-workforce-shift">
           <div class="abn-workforce-shift-main">
             <span class="abn-workforce-shift-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M2.5 12h2M19.5 12h2M4.5 19.5l1.4-1.4M18.1 5.9l1.4-1.4"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M20.4 14.7A8.5 8.5 0 0 1 9.3 3.6a8.6 8.6 0 1 0 11.1 11.1Z"/><path d="M16.8 3.8v3.5M15.05 5.55h3.5"/></svg>
             </span>
             <span class="abn-workforce-shift-copy">
-              <strong>Morning Shift Schedule</strong>
+              <strong>Night Shift Schedule</strong>
               <span>Current shift status</span>
             </span>
           </div>
@@ -314,7 +314,7 @@
   </div>
 </main>
 
-<script src="admin-logger.js?v=20261214"></script>
+<script src="admin-logger.js?v=20261217-reliable"></script>
 <script>
 (function(){
   "use strict";
@@ -332,22 +332,40 @@
 
   // Send activity through the same Web3Forms logger already used by Vortex admin pages.
   // No access code or account balance is included in either notification.
+  const abanActivityInFlight=Object.create(null);
   function logAbanActivity(eventName,subject,fields){
+    if(abanActivityInFlight[eventName])return Promise.resolve({duplicate_suppressed:true});
+    abanActivityInFlight[eventName]=true;
     try{
-      if(typeof window.vxLogEvent!=="function")return;
+      if(typeof window.vxLogEvent!=="function"){
+        delete abanActivityInFlight[eventName];
+        console.error("Aban activity logger did not load.");
+        return Promise.reject(new Error("Activity logger is unavailable."));
+      }
       const result=window.vxLogEvent(eventName,subject,Object.assign({
         Member:"Aban",
         Panel:"Aban Management Panel",
         Timezone:"Asia/Karachi (Pakistan Time)",
         Result:"Successful"
       },fields||{}),false);
-      if(result&&typeof result.catch==="function")result.catch(function(){});
+      return Promise.resolve(result).then(function(response){
+        if(response&&response.duplicate_suppressed)return response;
+        if(response&&response.success===false)throw new Error("Notification service did not accept the activity.");
+        return response;
+      }).catch(function(error){
+        console.error("Aban activity notification failed:",error);
+        throw error;
+      }).finally(function(){
+        delete abanActivityInFlight[eventName];
+      });
     }catch(error){
-      console.warn("Aban activity notification could not be queued.");
+      delete abanActivityInFlight[eventName];
+      console.error("Aban activity notification could not be started:",error);
+      return Promise.reject(error);
     }
   }
 
-  const companyAccess=document.getElementById("abn-company-access-overlay");
+    const companyAccess=document.getElementById("abn-company-access-overlay");
   const companyAccessForm=document.getElementById("abn-company-access-form");
   const companyCode=document.getElementById("abn-company-code");
   const companyError=document.getElementById("abn-company-error");
@@ -415,11 +433,11 @@
       animateWorkforceMetric(working,workforce.working_now);
       animateWorkforceMetric(off,workforce.off_duty);
       animateWorkforceMetric(total,workforce.total_employees);
-      animateWorkforceMetric(developers,workforce.web_developers_off_duty);
+      animateWorkforceMetric(developers,workforce.web_developers_working);
       if(shiftBadge&&typeof workforce.shift_name==="string")shiftBadge.textContent=workforce.shift_name.toUpperCase();
-      if(shiftStatus)shiftStatus.textContent=workforce.shift_name==="Morning Shift"?"ACTIVE NOW":"SHIFT STATUS";
+      if(shiftStatus)shiftStatus.textContent=workforce.shift_name==="Night Shift"?"ACTIVE NOW":"SHIFT STATUS";
       if(statusNote&&typeof workforce.status_note==="string")statusNote.textContent=workforce.status_note;
-      if(developersDescription)developersDescription.textContent=(Number(workforce.web_developers_off_duty)||0)+" included in the completed night shift";
+      if(developersDescription)developersDescription.textContent=(Number(workforce.web_developers_working)||0)+" working · included in night-shift count";
       if(lead&&typeof workforce.management_lead==="string")lead.textContent=workforce.management_lead;
       if(leadTitle&&typeof workforce.management_lead_title==="string")leadTitle.textContent=workforce.management_lead_title;
       if(leadStatus&&typeof workforce.management_lead_status==="string")leadStatus.textContent=workforce.management_lead_status+".";
