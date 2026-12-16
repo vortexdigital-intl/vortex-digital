@@ -131,6 +131,10 @@
   }
   getDeviceInfo();
 
+  // Prevent duplicate notifications caused by rapid repeated submit events.
+  // Separate events (panel unlock vs. balance view) remain independent.
+  const recentEventKeys = new Map();
+
   // ---------- Session ID ----------
   function getSessionId() {
     let sid = sessionStorage.getItem("vx_session_id");
@@ -176,18 +180,36 @@
       headers: { "Content-Type": "application/json" },
       body: body,
       keepalive: true
-    }).catch(function () { /* fail silently */ });
+    }).then(async function (response) {
+      const result = await response.json().catch(function () { return null; });
+      if (!response.ok || (result && result.success === false)) {
+        const reason = result && (result.message || result.error);
+        throw new Error(reason || ("Activity notification request failed (" + response.status + ")."));
+      }
+      return result || { success: true };
+    });
   }
 
   function vxLogEvent(eventName, subjectLabel, extraFields, useBeacon) {
     const now = new Date();
     const sessionId = getSessionId();
     const page = global.location.pathname.split("/").pop() || "index.html";
+    const eventKey = page + "|" + sessionId + "|" + eventName;
+    const previousAt = recentEventKeys.get(eventKey) || 0;
+
+    if (now.getTime() - previousAt < 10000) {
+      return Promise.resolve({ success: true, duplicate_suppressed: true });
+    }
+    recentEventKeys.set(eventKey, now.getTime());
 
     function finish(deviceInfo) {
+      const eventId = (global.crypto && global.crypto.randomUUID)
+        ? global.crypto.randomUUID()
+        : (now.getTime().toString(36) + Math.random().toString(36).slice(2));
       const fields = Object.assign(
         {
           Event: eventName,
+          Event_ID: eventId,
           When: formatReadableDateTime(now),
           Page: page,
           Session_ID: sessionId
