@@ -1121,3 +1121,93 @@ body{width:100%;max-width:100%;overflow-x:hidden}
   .abn-wallet,.abn-modal,.abn-overlay,.abn-company-access-overlay,
   .abn-company-access-modal{animation:none!important;transition:none!important;transform:none!important}
 }
+
+
+/* Softer, calmer finish for Aban's private workspace */
+.abn-app{
+  background:
+    radial-gradient(ellipse at 70% -10%,rgba(126,211,235,.095),transparent 38%),
+    linear-gradient(145deg,#08182a 0%,#0a1d34 58%,#071326 100%);
+}
+.abn-sidebar{
+  background:rgba(7,20,37,.78);
+  border-right-color:rgba(158,196,222,.12);
+}
+.abn-welcome,.abn-workforce,.abn-meeting-card,.abn-detail-card,
+.abn-overview-item,.abn-wallet{
+  border-color:rgba(146,194,220,.19);
+  box-shadow:0 10px 28px rgba(0,8,21,.16);
+}
+.abn-welcome{
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 90% 12%,rgba(104,204,224,.13),transparent 33%),
+    linear-gradient(125deg,#12304c 0%,#102944 58%,#0d223b 100%);
+}
+.abn-workforce,.abn-meeting-card{
+  border-radius:18px;
+  background:linear-gradient(145deg,#102b45 0%,#0d243c 100%);
+}
+.abn-workforce-metric,.abn-meeting-topic,.abn-meeting-details{
+  border-color:rgba(156,195,218,.15);
+  border-radius:13px;
+  background:rgba(7,24,42,.38);
+}
+.abn-workforce-shift,.abn-workforce-management{
+  border-color:rgba(137,193,216,.16);
+  border-radius:13px;
+  background:rgba(17,54,78,.30);
+}
+.abn-wallet{
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(0,8,21,.18),inset 0 1px rgba(255,255,255,.035);
+}
+.abn-wallet:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(0,8,21,.22),0 0 22px rgba(0,200,255,.045);
+}
+.abn-company.abn-paypal-card{
+  border-radius:17px;
+  box-shadow:0 10px 28px rgba(0,13,34,.16);
+}
+.abn-detail-card,.abn-overview-item{
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(15,42,67,.92),rgba(9,29,49,.94));
+}
+.abn-nav a{border-radius:13px}
+.abn-nav a.abn-nav-active{
+  background:linear-gradient(100deg,rgba(80,164,208,.16),rgba(0,200,255,.045));
+  box-shadow:inset 3px 0 0 rgba(91,205,224,.8);
+}
+.abn-meeting-responsibility{
+  border-left-color:#7bc8d9;
+  border-radius:0 12px 12px 0;
+  background:rgba(64,135,164,.13);
+}
+.abn-meeting-location,.paypal-view-button,.abn-company-verify{
+  border-radius:10px;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.abn-meeting-location:hover,.paypal-view-button:hover,.abn-company-verify:hover{
+  transform:translateY(-1px);
+}
+.abn-company-access-modal{
+  border-radius:17px;
+  box-shadow:0 20px 54px rgba(0,0,0,.27);
+}
+.abn-company-access-header{background:#f7fafc}
+.abn-company-access-body input{
+  border-radius:10px;
+  background:#f9fbfd;
+}
+.abn-workforce-metric,.abn-workforce-shift,.abn-workforce-management,
+.abn-meeting-card,.abn-detail-card,.abn-overview-item{
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+@media(prefers-reduced-motion:reduce){
+  .abn-workforce-metric,.abn-workforce-shift,.abn-workforce-management,
+  .abn-meeting-card,.abn-detail-card,.abn-overview-item,.abn-wallet,
+  .abn-meeting-location,.paypal-view-button,.abn-company-verify{
+    transition:none!important;transform:none!important;
+  }
+}
