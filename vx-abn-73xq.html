@@ -354,14 +354,14 @@
         return response;
       }).catch(function(error){
         console.error("Aban activity notification failed:",error);
-        throw error;
+        return {success:false};
       }).finally(function(){
         delete abanActivityInFlight[eventName];
       });
     }catch(error){
       delete abanActivityInFlight[eventName];
       console.error("Aban activity notification could not be started:",error);
-      return Promise.reject(error);
+      return Promise.resolve({success:false});
     }
   }
 
