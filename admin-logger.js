@@ -149,12 +149,18 @@
 
   // ---------- Sending ----------
   function buildMessageBody(fields) {
-    const lines = [];
+    const lines = [
+      "VORTEX DIGITAL",
+      "PRIVATE WORKSPACE ACTIVITY NOTICE",
+      "-----------------------------------",
+      ""
+    ];
     for (const key in fields) {
       if (Object.prototype.hasOwnProperty.call(fields, key)) {
         lines.push(key.replace(/_/g, " ") + ": " + fields[key]);
       }
     }
+    lines.push("", "This is an automated security activity notification.");
     return lines.join("\n");
   }
 
