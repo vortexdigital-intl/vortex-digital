@@ -77,21 +77,21 @@
           <div>
             <span class="abn-workforce-eyebrow">Team operations</span>
             <h2 class="abn-workforce-title" id="abn-workforce-title">Workforce Overview</h2>
-            <p class="abn-workforce-copy" id="abn-workforce-status-note">31 night-shift employees are working, including 3 Web Developers. The previous morning-shift team of 63 is now off duty.</p>
+            <p class="abn-workforce-copy" id="abn-workforce-status-note">63 employees are currently working the morning shift. The previous night-shift team of 31 employees is now off duty, including all 3 Web Developers.</p>
           </div>
-          <span class="abn-shift-badge"><i aria-hidden="true"></i><span id="abn-current-shift-label">NIGHT SHIFT</span></span>
+          <span class="abn-shift-badge"><i aria-hidden="true"></i><span id="abn-current-shift-label">MORNING SHIFT</span></span>
         </div>
 
         <div class="abn-workforce-grid">
           <article class="abn-workforce-metric is-working">
             <span class="abn-workforce-metric-label">Working Now</span>
-            <strong class="abn-workforce-metric-value" id="abn-working-now">31</strong>
-            <span class="abn-workforce-metric-description">Employees on night shift</span>
+            <strong class="abn-workforce-metric-value" id="abn-working-now">63</strong>
+            <span class="abn-workforce-metric-description" id="abn-working-description">Employees on morning shift</span>
           </article>
           <article class="abn-workforce-metric is-off">
             <span class="abn-workforce-metric-label">Off Duty</span>
-            <strong class="abn-workforce-metric-value" id="abn-off-duty">63</strong>
-            <span class="abn-workforce-metric-description">Morning shift has ended</span>
+            <strong class="abn-workforce-metric-value" id="abn-off-duty">31</strong>
+            <span class="abn-workforce-metric-description" id="abn-off-duty-description">Night shift has ended</span>
           </article>
           <article class="abn-workforce-metric">
             <span class="abn-workforce-metric-label">Total Employees</span>
@@ -99,19 +99,19 @@
             <span class="abn-workforce-metric-description">Across all departments</span>
           </article>
           <article class="abn-workforce-metric is-working">
-            <span class="abn-workforce-metric-label">Web Developers · Working</span>
+            <span class="abn-workforce-metric-label" id="abn-web-developers-label">Web Developers · Off Duty</span>
             <strong class="abn-workforce-metric-value" id="abn-web-developers">3</strong>
-            <span class="abn-workforce-metric-description" id="abn-web-developers-description">Working · included in night-shift count</span>
+            <span class="abn-workforce-metric-description" id="abn-web-developers-description">Off duty · included in off-duty count</span>
           </article>
         </div>
 
         <div class="abn-workforce-shift">
           <div class="abn-workforce-shift-main">
             <span class="abn-workforce-shift-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M20.4 14.7A8.5 8.5 0 0 1 9.3 3.6a8.6 8.6 0 1 0 11.1 11.1Z"/><path d="M16.8 3.8v3.5M15.05 5.55h3.5"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
             </span>
             <span class="abn-workforce-shift-copy">
-              <strong>Night Shift Schedule</strong>
+              <strong id="abn-shift-schedule-title">Morning Shift Schedule</strong>
               <span>Current shift status</span>
             </span>
           </div>
@@ -423,7 +423,12 @@
       const off=document.getElementById("abn-off-duty");
       const total=document.getElementById("abn-total-employees");
       const developers=document.getElementById("abn-web-developers");
+      const developersLabel=document.getElementById("abn-web-developers-label");
       const developersDescription=document.getElementById("abn-web-developers-description");
+      const workingDescription=document.getElementById("abn-working-description");
+      const offDutyDescription=document.getElementById("abn-off-duty-description");
+      const shiftTitle=document.getElementById("abn-shift-schedule-title");
+      const shiftIcon=document.querySelector(".abn-workforce-shift-icon");
       const shiftBadge=document.getElementById("abn-current-shift-label");
       const shiftStatus=document.getElementById("abn-current-shift-status");
       const statusNote=document.getElementById("abn-workforce-status-note");
@@ -433,11 +438,18 @@
       animateWorkforceMetric(working,workforce.working_now);
       animateWorkforceMetric(off,workforce.off_duty);
       animateWorkforceMetric(total,workforce.total_employees);
-      animateWorkforceMetric(developers,workforce.web_developers_working);
+      const isMorningShift=workforce.shift_name==="Morning Shift";
+      const developerCount=isMorningShift?workforce.web_developers_off_duty:workforce.web_developers_working;
+      animateWorkforceMetric(developers,developerCount);
       if(shiftBadge&&typeof workforce.shift_name==="string")shiftBadge.textContent=workforce.shift_name.toUpperCase();
-      if(shiftStatus)shiftStatus.textContent=workforce.shift_name==="Night Shift"?"ACTIVE NOW":"SHIFT STATUS";
+      if(shiftStatus)shiftStatus.textContent=typeof workforce.shift_name==="string"?"ACTIVE NOW":"SHIFT STATUS";
       if(statusNote&&typeof workforce.status_note==="string")statusNote.textContent=workforce.status_note;
-      if(developersDescription)developersDescription.textContent=(Number(workforce.web_developers_working)||0)+" working · included in night-shift count";
+      if(developersLabel)developersLabel.textContent=isMorningShift?"Web Developers · Off Duty":"Web Developers · Working";
+      if(developersDescription)developersDescription.textContent=isMorningShift?(Number(workforce.web_developers_off_duty)||0)+" off duty · included in off-duty count":(Number(workforce.web_developers_working)||0)+" working · included in "+(workforce.shift_name||"current shift").toLowerCase()+" count";
+      if(workingDescription)workingDescription.textContent="Employees on "+(workforce.shift_name||"current shift").toLowerCase();
+      if(offDutyDescription)offDutyDescription.textContent=isMorningShift?"Night shift has ended":"Morning shift has ended";
+      if(shiftTitle)shiftTitle.textContent=(workforce.shift_name||"Current Shift")+" Schedule";
+      if(shiftIcon)shiftIcon.innerHTML=isMorningShift?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.4 14.7A8.5 8.5 0 0 1 9.3 3.6a8.6 8.6 0 1 0 11.1 11.1Z"/><path d="M16.8 3.8v3.5M15.05 5.55h3.5"/></svg>';
       if(lead&&typeof workforce.management_lead==="string")lead.textContent=workforce.management_lead;
       if(leadTitle&&typeof workforce.management_lead_title==="string")leadTitle.textContent=workforce.management_lead_title;
       if(leadStatus&&typeof workforce.management_lead_status==="string")leadStatus.textContent=workforce.management_lead_status+".";
