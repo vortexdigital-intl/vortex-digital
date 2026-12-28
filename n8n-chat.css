@@ -26,7 +26,7 @@
   --chat--window--z-index: 99999;
   --chat--window--border: 1px solid rgba(0, 200, 255, 0.22);
   --chat--window--border-radius: 18px;
-  --chat--window--margin-bottom: 66px;
+  --chat--window--margin-bottom: 14px;
 
   --chat--toggle--size: 56px;
   --chat--toggle--width: auto;
