@@ -1,7 +1,7 @@
 /* Vortex Digital support chat — official @n8n/chat CDN embed */
 import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@2.7.4/dist/chat.bundle.es.js';
 
-const chatUrl = 'https://asadartistn8n.app.n8n.cloud/webhook/c1678238-33fe-44e3-8652-c6e2084ca897/chat';
+const chatUrl = 'https://vorafenc.app.n8n.cloud/webhook/7799ff47-cfa6-4a08-a185-d21d9e94b565/chat';
 
 const enhanceAccessibleLauncher = () => {
   const launcher = document.querySelector('.chat-window-toggle');
